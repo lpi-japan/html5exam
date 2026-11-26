@@ -88,3 +88,9 @@
 | 新トピック | **WebRTC の採否** | WebRTC を追加するか？ | Programming | とりあえず追加してある | 低 |  |
 | 新トピック | **WebAssembly の採否** | JS以外のフロントエンドコンピューティング技術を出す必要はあるか？具体的にはWebAssemblyなど。 | Programming | 当初は範囲が広く含めないとしたが、L2 のスコープを拡大し「非機能要件への対処法の存在認知」というあたりを加えると試験範囲に入ってよいかもと考えている。この位置づけで L2 パフォーマンス主題に「WebAssembly の概要」節を仮設置（使われる場面の認識と JavaScript との役割分担の概要に限定。WAT・ツールチェーン・他言語ビルドは扱わない）。スコープ拡大の当否も含め検討中。キーワード表パフォーマンス行にも「WebAssembly（概要）」を記載済み。 | 低 |  |
 | 項目追加 | **日時 API の扱い (`Date` と `Temporal`)** | 後継の `Temporal` が登場する中、日時の出題をどう扱うか？ | Programming | pg L1（2.3 節）は API 名ではなく、日時の文字列表現とタイムゾーン解釈、通信・保存のための文字列との変換を問い、`Date` はその題材として残す。`Date` の設計上の癖（月の数え方、可変性など）は言語特有のトラップとして問わない。`Temporal` は MDN 上で Baseline ではない（2026-11 時点）ため L1 のキーワードには入れず、広く使えるようになった時点で `Date` との差し替えや L2 での扱いを見直す。 | 低 | |
+| 項目追加 | **CSS `@layer` の採否** | カスケードレイヤーを L2 で扱うか？ | Markup | L2 4.3「カスケードキーワードの使い分け」に追記。Baseline Widely Available。設計手法の名称ではなくカスケード機構として問う。 | 高 | `real-work-to-exam-mapping.md` 検討候補 |
+| 項目追加 | **Trusted Types の採否** | Trusted Types を L2 で扱うか？ | Programming | L2 12.1 に CSP 連携として追記。ライブラリ名（DOMPurify 等）の操作は問わず、ポリシーと代入経路の概念に限定。Baseline Newly Available。 | 中 | |
+| 項目追加 | **文書レベルリソースヒントと `fetchpriority`** | `<link rel="preload">` 系と優先度属性をどこで扱うか？ | Both | L2 13.1 に追記。メディア要素の `preload` 属性は mk L1 7.1 のまま（副題境界を 13.1 で 1 文明示）。 | 高 | |
+| 新トピック | **SSR / SSG / CSR という語の採否** | レンダリング戦略の用語を出題範囲に載せるか？ | Both | **含めない**。W3C/WHATWG の試験可能な仕様名ではない。代わりに HTML の script 処理モデル、Fetch ストリーム、HTTP キャッシュ、History API、SW 等の既存軸で「実行境界・到着順」を問う。`103 Early Hints`・Speculation Rules は検討継続（`scope-gaps-delivery-and-agent-era.md`）。 | 中 | |
+| 新トピック | **コーディングエージェント・MCP** | エージェント駆動開発の環境（MCP 等）を出題するか？ | Both | **出題しない**。OUT-B（ツール固有）。生成物の検証・第三者スクリプト影響は L2 10/12 と行動例で吸収（`real-work-to-exam-mapping.md` 基盤×作る）。 | 高 | |
+| 新トピック | **AI クローラ・学習オプトアウト** | AI 向けクローラ制御を出題するか？ | Both | **含めない**。運用・法務・時事寄り（OUT-A/OUT-D）。 | 中 | |
