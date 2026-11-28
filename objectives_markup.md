@@ -398,6 +398,7 @@
 <details><summary>メモ</summary><div>
 
 - JavaScript が前提となる `dialog` は Level 2 で扱う。
+- `popover` の JavaScript API(`showPopover()` 等)は含まない。
 
 </div></details>
 
@@ -413,6 +414,10 @@
 - 宣言的な開閉 UI を実装する。
   - `details`, `summary` による折りたたみ表示と `open` 属性
   - 同名 `name` による排他制御
+- ポップオーバーを属性で宣言し、ボタンから開閉できる。 <!-- 仮追加: 実務で使うメニュー等の宣言的な表示。出典と対応状況は MDN で確認し脚注を付ける -->
+  - `popover`, `popovertarget`
+- ポップオーバーの閉じ方を指定できる。
+  - `popover="auto"`, `popover="manual"`
 
 ## 6. 表示環境
 
