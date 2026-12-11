@@ -129,7 +129,7 @@
 
 <details><summary>メモ</summary><div>
 
-- 出題のイメージ: 「ログイン状態が維持される」「別タブでも同じ状態になる／ならない」といった現象を、Cookie とセッションの役割分担で説明させる。`Secure` / `HttpOnly` / `SameSite` の設計判断は Level 2 の認証・認可主題。
+- 出題のイメージ: 「ログイン状態が維持される」「別タブでも同じ状態になる／ならない」といった現象を、Cookie とセッションの役割分担で説明させる。`Secure` / `HttpOnly` / `SameSite` の属性は、プログラミング Level 1 のセッション保護で扱う。
 
 </div></details>
 
