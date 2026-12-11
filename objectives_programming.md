@@ -361,7 +361,7 @@
   - ハンドラ内での `target` と `currentTarget` の違い
 - 既定動作の有無と、`preventDefault()` で止められるもの／止められないものを区別できる。
 - 入力や DOM の変化との前後関係を踏まえ、処理を載せるイベントを選べる。
-- 代表的な処理の契機と典型系的な操作例の組み合わせを認知している。
+- 代表的な処理の契機と典型的な操作例の組み合わせを認知している。
   - 読み込みの完了: `DOMContentLoaded`, `load`
   - マウス・ポインタ操作: `click`, `dblclick`, `mousedown`, `mouseup`, `mousemove`, `mouseover`, `mouseout`, `pointerdown`, `pointerup`, `pointermove`
   - キー入力の段階: `keydown`, `keyup`
