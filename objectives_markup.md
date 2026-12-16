@@ -387,7 +387,7 @@
 - フォーム送信の宣言的な指定を理解し、送信先や方式の違いを比較できる。
   - `method`, `action`, `enctype`
   - `formaction`, `formenctype`, `formmethod`, `formnovalidate`, `formtarget`
-- 制約属性による宣言的バリデーションの効果を把握し、目的に合わせて設定する。
+- 制約属性による宣言的バリデーションの効果を把握し、目的に合わせて設定する。サーバ側の検証との分担は、プログラミング Level 1 で扱う。
   - `required`, `pattern`, `minlength`, `maxlength`, `min`, `max`, `step`
   - `novalidate` による検証の無効化
 - 検証状態に応じたスタイルを指定する。
