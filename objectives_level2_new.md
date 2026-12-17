@@ -670,17 +670,19 @@
   - クロスオリジンリソースのタイミング制限と対応方法
 
 ### 7.3. HTTP キャッシュと Service Worker (重要度: 4)
-<!-- 要調整: 組み替え元は 9.1、9.2、14.2、14.3。重要度は暫定 -->
+<!-- 要調整: 重要度は暫定 -->
 出題種別: 知識問題、コードリーディング問題、記述問題
 
 <details><summary>メモ</summary><div>
 
 - フレームワークが `fetch` を拡張し独自のキャッシュ層を与える場合がある（例: サーバ側レンダリングフレームワークのデータキャッシュ）
 - キャッシュ選択の出題は要件から選ばせる形を基本とし、モード名の単純想起は避ける。
+- `Cache-Control` の概要は、マークアップ Level 1 で扱う。本節は、キャッシュの方針の設計と、更新を利用者に届ける方法を扱う。
 
 </div></details>
 
 #### 概要
+- HTTP キャッシュの方針を設計し、保存された内容が更新後も使われ続ける場合の影響を読み取れる。
 - Service Worker のライフサイクルとキャッシュの基本を理解し、オフライン時の基本的な振る舞いを読み取れる。
 
 #### 詳細
@@ -689,14 +691,15 @@
   - 強いキャッシュと再検証の使い分け
   - ブラウザ・共有キャッシュ（CDN 等）・オリジン間の関係
   - 更新後の無効化と再取得のタイミング
+  - 内容に応じてファイル名を変える方法と、保存期間の組み合わせ
 - 要件（最新の取得を確実にする、負荷を抑える、オフライン寄りを許容する等）に応じてキャッシュの扱いを選択し、副作用を読み取れる。
   - Fetch の `cache` モード: `default`, `no-store`, `no-cache`, `reload`, `force-cache`, `only-if-cached`
-- Indexed Database API の特徴と Web Storage との違いを理解し、オブジェクトストアへの基本的な読み書きができる。
-  - `IDBFactory.open()`, `IDBDatabase`, `createObjectStore()`
 - Service Worker の登録とライフサイクル（`install` / `activate` / `fetch`）を理解している。
   - `navigator.serviceWorker.register()`
 - Cache Storage によるリソースのキャッシュと取得の基本を理解している。
   - `caches`, `Cache`
+- Indexed Database API の特徴と Web Storage との違いを理解し、オブジェクトストアへの基本的な読み書きができる。 <!-- 要調整: 構造を変えるときの版の扱い（`onupgradeneeded`）が未記載。保存領域が、容量や利用者の操作で消えうることを足す案がある -->
+  - `IDBFactory.open()`, `IDBDatabase`, `createObjectStore()`
 
 ## 8. 変更の確認とデプロイ
 
