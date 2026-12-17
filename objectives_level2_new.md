@@ -882,8 +882,6 @@
 
 [^aria-in-html]: ARIA in HTML — https://www.w3.org/TR/html-aria/
 [^accname-1.1]: Accessible Name and Description Computation 1.1 — https://www.w3.org/TR/accname-1.1/
-[^css-align-3]: CSS Box Alignment Module Level 3 — https://www.w3.org/TR/css-align-3/
 [^css-grid-1]: CSS Grid Layout Module Level 1 — https://www.w3.org/TR/css-grid-1/
-[^css-grid-2]: CSS Grid Layout Module Level 2 — https://www.w3.org/TR/css-grid-2/
 [^css-scoping-1]: CSS Scoping Module Level 1 — https://www.w3.org/TR/css-scoping-1/
 [^css-cascade4]: CSS Cascading and Inheritance Level 4 — https://www.w3.org/TR/css-cascade-4/
