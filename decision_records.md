@@ -20,6 +20,7 @@
 - **`with` 文**: 言語仕様上非推奨のため除外（旧 L2 2.1.1）
 - **`console.profile()` / `console.profileEnd()`**: 非標準 API のため除外（旧 L2 2.2.6）
 - **`File.lastModifiedDate`**: 非推奨 API のため除外（`lastModified` を使用、旧 L2 2.5.3）
+- **`PerformanceTiming`（`window.performance.timing`）・`PerformanceNavigation`（`window.performance.navigation`）**: Navigation Timing Level 2 の `PerformanceNavigationTiming` への置き換えに伴い非推奨のため除外（旧 L2 2.8.5）
 - **Application Cache（`ApplicationCache`）**: 仕様廃止。Service Worker へ置き換え（旧 L2 2.8.3）
 - **`screen` オブジェクトおよび画面全体座標（`screenX`, `screenY`）**: マルチディスプレイ環境や高DPI環境の普及により、ブラウザウィンドウを超えた物理画面全体の座標をWebアプリで考慮する実務上の必要性が乏しくなったため除外（旧 L2 2.2.3）。ウィンドウ表示領域の寸法（`innerWidth`/`innerHeight`）に集中する。
 

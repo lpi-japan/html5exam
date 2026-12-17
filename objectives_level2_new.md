@@ -638,12 +638,18 @@
   - Worker内で利用できるAPIと制限事項
 
 ### 7.2. 計測と遅い箇所の切り分け (重要度: 3)
-<!-- 要調整: 組み替え元は 13.2、13.3、15.2。重要度は暫定 -->
+<!-- 要調整: 重要度は暫定 -->
 出題種別: 知識問題、コードリーディング問題、記述問題
+
+<details><summary>メモ</summary><div>
+
+- `console.time()` や `performance.now()` による処理時間の計測は、プログラミング Level 1 で扱う。本節は、ページの読み込みの各区間と、リソースごとの計測を扱う。
+- 負荷試験の計画や実施の方法は扱わない。結果として得られた数値の読み取りに限る。
+
+</div></details>
 
 #### 概要
 - Web Performance API群を使用して、アプリケーションのパフォーマンスデータを計測・分析できる。
-- 性能改善を目的とする個々の手法について、動作原理や有効範囲を大まかに理解している。
 - ページロードとリソース取得のパフォーマンスデータを収集・分析できる。
 
 #### 詳細
@@ -654,16 +660,14 @@
   - `performance.mark()` による特定ポイントのタイムスタンプ記録
   - `performance.measure()` によるマーク間の計測と命名
   - `performance.getEntriesByType('mark')`、`performance.getEntriesByName()` による計測結果の取得
-- Navigation Timing API（レベル1・2）を活用できる。
-  - `window.performance.timing` によるページナビゲーション計測（レベル1）
-  - `PerformanceNavigationTiming` によるナビゲーション詳細データ取得（レベル2）
+- Navigation Timing API を活用できる。
+  - `PerformanceNavigationTiming` によるナビゲーション詳細データ取得
   - ナビゲーションプロセス各段階の測定（名前解決、接続確立、リクエスト、レスポンス、DOM処理）
+  - 実環境を模擬した測定や負荷試験の結果の読み取り
 - Resource Timing APIによるリソース読み込み計測を理解している。
   - `PerformanceResourceTiming` インターフェースの使用
   - `performance.getEntriesByType('resource')` によるリソース計測データの収集
   - クロスオリジンリソースのタイミング制限と対応方法
-- 負荷試験・TAT（ターンアラウンドタイム）の数値と、フロントエンドで観測できる遅延の対応を把握している。
-  - Navigation Timing で得られる区間（サーバ応答・通信・描画）との対応
 
 ### 7.3. HTTP キャッシュと Service Worker (重要度: 4)
 <!-- 要調整: 組み替え元は 9.1、9.2、14.2、14.3。重要度は暫定 -->
