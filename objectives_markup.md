@@ -461,6 +461,7 @@
   - `img`, `audio`, `video`, `source`, `track`
   - `src`, `controls`, `autoplay`, `loop`, `muted`
   - `alt` に記載すべき内容、空文字列を指定すべき条件
+  - 字幕の種類と言語の指定（`track` 要素の `kind`, `srclang`）
 - 組み込み方法や属性指定による配信効率化の手法とその有効範囲を理解している。
   - Data URI を使用した小さな画像の埋め込み（Base64エンコード）
   - `srcset`, `sizes` による解像度別画像の配信
