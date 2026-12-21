@@ -334,6 +334,8 @@
 - コンテンツセキュリティポリシー (CSP) の基本概念と設定方法を理解している。
   - `Content-Security-Policy` ヘッダーの構文と主要ディレクティブ (`default-src`、`script-src`、`style-src` など)
   - レポート専用モード (`report-uri`、`report-to`)
+- ブラウザが、レスポンスの種類を中身から推測するのを止める。
+  - `X-Content-Type-Options`
 - Trusted Types による危険な DOM 代入の制約を理解している。
   - CSP の `require-trusted-types-for`、ポリシー名の指定
   - 信頼できる代入経路の概念と、CSP ディレクティブとの関係
@@ -366,8 +368,6 @@
 #### 詳細
 - HTTPS での接続を、ブラウザに強制する。
   - `Strict-Transport-Security` (HSTS)
-- ブラウザが、レスポンスの種類を中身から推測するのを止める。 <!-- 要調整: 本節の話題 (通信の保護、オリジン間のやり取り) と合わない。スクリプト混入への対策 (4.1) へ移す案がある -->
-  - `X-Content-Type-Options`
 - 異なる閲覧コンテキスト (ウィンドウと `iframe`) の間でメッセージを送受信する。
   - `window.postMessage()` と `message` イベント
   - 受信側での `origin` 検証と、送信側での `targetOrigin` 指定
