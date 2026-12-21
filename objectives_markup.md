@@ -125,7 +125,7 @@
 
 <details><summary>メモ</summary><div>
 
-- 出題のイメージ: 「ログイン状態が維持される」「別タブでも同じ状態になる／ならない」といった現象を、Cookie とセッションの役割分担で説明させる。`Secure` / `HttpOnly` / `SameSite` の属性は、プログラミング Level 1 のセッション保護で扱う。
+- 出題のイメージ: 「ログイン状態が維持される」「別タブでも同じ状態になる／ならない」といった現象を、Cookie とセッションの役割分担で説明させる。`Secure` / `HttpOnly` / `SameSite` の属性は、プログラミング レベル 1 のセッション保護で扱う。
 
 </div></details>
 
@@ -374,7 +374,7 @@
 - フォーム送信の宣言的な指定を理解し、送信先や方式の違いを比較できる。
   - `method`、`action`、`enctype`
   - `formaction`、`formenctype`、`formmethod`、`formnovalidate`、`formtarget`
-- 制約属性による宣言的バリデーションの効果を把握し、目的に合わせて設定する。サーバ側の検証との分担は、プログラミング Level 1 で扱う。
+- 制約属性による宣言的バリデーションの効果を把握し、目的に合わせて設定する。サーバ側の検証との分担は、プログラミング レベル 1 で扱う。
   - `required`、`pattern`、`minlength`、`maxlength`、`min`、`max`、`step`
   - `novalidate` による検証の無効化
 - 検証状態に応じたスタイルを指定する。
@@ -384,7 +384,7 @@
 
 <details><summary>メモ</summary><div>
 
-- JavaScript が前提となる `dialog` は Level 2 で扱う。
+- JavaScript が前提となる `dialog` はレベル 2 で扱う。
 - `popover` の JavaScript API(`showPopover()` 等)は含まない。
 
 </div></details>
@@ -495,14 +495,14 @@
 - 外部ページへの遷移や参照に対する保護手法を理解している。
   - 別ウィンドウ展開時における親ウィンドウ参照の遮断 (`rel="noopener"` と安全な `target="_blank"`)
   - 外部サイト遷移時におけるリファラ送信の制御 (`rel="noreferrer"`)
-- 自サイトのページが他サイトに埋め込まれる場合の影響を理解している。制限の指定方法は Level 2 で扱う。
+- 自サイトのページが他サイトに埋め込まれる場合の影響を理解している。制限の指定方法はレベル 2 で扱う。
   - 埋め込まれたページ上での意図しない操作の誘導 (クリックジャッキング)
 
 ## 8. アクセシビリティの基礎
 
 <details><summary>メモ</summary><div>
 
-- JavaScript を用いた動的状態属性の同期 (`aria-expanded` 等) や複合ウィジェットの実装は Level 2 で扱う。
+- JavaScript を用いた動的状態属性の同期 (`aria-expanded` 等) や複合ウィジェットの実装はレベル 2 で扱う。
 - 要素の選び方そのもの (どの場面で、どの要素を使うか) は、主題 2 で扱う。本主題は、選んだ要素が、支援技術とキーボード操作にどう伝わるかを扱う。
 
 </div></details>
@@ -539,9 +539,4 @@
 - WAI-ARIA の利用原則と静的属性を理解している。
   - ネイティブ要素を優先し不要な役割指定を避ける原則 (ARIA の第一原則)
   - 視覚的な装飾要素を支援技術から隠蔽する手法 (`aria-hidden="true"`)
-  - 文書構造を補足するランドマーク役割の指定 [^aria-in-html] [^accname-1.1]
-
-
-[^aria-in-html]: ARIA in HTML — https://www.w3.org/TR/html-aria/
-[^accname-1.1]: Accessible Name and Description Computation 1.1 — https://www.w3.org/TR/accname-1.1/
-
+  - 文書構造を補足するランドマーク役割の指定 <!-- ARIA in HTML --> <!-- Accessible Name and Description Computation 1.1 -->
