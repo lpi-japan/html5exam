@@ -306,7 +306,7 @@
 
 <details><summary>メモ</summary><div>
 
-- 回転 (`rotate`) や 3D 変形、`@keyframes` による自律的なアニメーションや描画コスト分析、動きの抑制設定などの発展的要素はレベル2で扱う。
+- `@keyframes` による自律的なアニメーションや、描画の負荷、動きの抑制設定などの発展的な要素は、レベル 2 で扱う。回転 (`rotate`) や 3D 変形は、どちらのレベルでも扱わない。
 - 出題のイメージ: ボタンやカードの CSS を示し、ホバーやフォーカス時にどのスタイルが何秒かけて変化するかを読み取らせる。
 
 </div></details>
@@ -448,7 +448,7 @@
 - CSS Grid の基本プロパティと、典型的な活用シーンの対応を理解している。
   - 有効化と明示的グリッド指定: `display: grid`、`grid-template-rows`、`grid-template-columns`
   - 暗黙的グリッドと流し込みの指定: `grid-auto-flow`、`grid-auto-rows`、`grid-auto-columns`
-  - セルの配置と位置ぞろえ: `gap`、`justify-items`、`align-items`
+  - セルの配置と位置ぞろえ: `gap`、`justify-items`、`align-items`、`justify-self`
   - セル結合と重ね合わせ: `grid-row`、`grid-column`
 
 ## 7. メディア
