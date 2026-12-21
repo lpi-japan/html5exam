@@ -262,7 +262,7 @@
 
 <details><summary>メモ</summary><div>
 
-- パスワード認証とセッション Cookie、Cookie の属性（`Secure`, `HttpOnly`, `SameSite`）、送られてきた値の検証は、レベル 1 で扱う。
+- パスワード認証とセッション Cookie、Cookie の属性（`Secure`, `HttpOnly`, `SameSite`）、送られてきた値の検証は、プログラミング レベル 1 で扱う。
 
 </div></details>
 
@@ -320,7 +320,7 @@
 
 <details><summary>メモ</summary><div>
 
-- ブラウザが備える仕組みそのものと、決まった書き方をすれば済む対策は、レベル 1 で扱う。本主題は、対策の選択と、防げる範囲を扱う。
+- ブラウザが備える仕組みそのものと、決まった書き方をすれば済む対策は、マークアップ レベル 1 とプログラミング レベル 1 で扱う。本主題は、対策の選択と、防げる範囲を扱う。
 
 </div></details>
 
@@ -550,7 +550,7 @@
 
 <details><summary>メモ</summary><div>
 
-- 同期処理に時間がかかる場合の挙動、処理時間の計測（`console.time()`、`performance.now()`）、`Cache-Control` の概要は、レベル 1 で扱う。
+- 同期処理に時間がかかる場合の挙動と、処理時間の計測（`console.time()`、`performance.now()`）は、プログラミング レベル 1 で扱う。`Cache-Control` の概要は、マークアップ レベル 1 で扱う。
 
 </div></details>
 
