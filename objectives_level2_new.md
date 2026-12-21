@@ -590,25 +590,22 @@
 </div></details>
 
 #### 概要
-- Web Performance API 群を使用して、アプリケーションのパフォーマンスデータを計測・分析できる。
-- ページロードとリソース取得のパフォーマンスデータを収集・分析できる。
+- ページの読み込み、リソースの取得、処理の区間にかかる時間を計測し、その結果から、遅い箇所を切り分けられる。
 
 #### 詳細
 - 開発者ツールのプロファイリング機能や通信記録を使い、パフォーマンスの計測結果を読み取れる。
   - タイムライン記録に基づくレンダリング負荷の分析
   - ウォーターフォール表示によるリソース取得の遅延要因の分析
-- User Timing API によるカスタムパフォーマンスマークを理解している。
-  - `performance.mark()` による特定ポイントのタイムスタンプ記録
-  - `performance.measure()` によるマーク間の計測と命名
-  - `performance.getEntriesByType('mark')`、`performance.getEntriesByName()` による計測結果の取得
-- Navigation Timing API を活用できる。
-  - `PerformanceNavigationTiming` によるナビゲーション詳細データ取得
-  - ナビゲーションプロセス各段階の測定（名前解決、接続確立、リクエスト、レスポンス、DOM 処理）
+- 処理の区間に名前を付けて、かかった時間を計測する。
+  - `performance.mark()`, `performance.measure()`
+  - `performance.getEntriesByType()`, `performance.getEntriesByName()`
+- ページの読み込みにかかった時間を、段階ごとに計測する。
+  - `performance.getEntriesByType('navigation')` とその戻り値
+  - 名前解決、接続の確立、リクエスト、レスポンス、DOM の処理の各段階
   - 実環境を模擬した測定や負荷試験の結果の読み取り
-- Resource Timing API によるリソース読み込み計測を理解している。
-  - `PerformanceResourceTiming` インターフェースの使用
-  - `performance.getEntriesByType('resource')` によるリソース計測データの収集
-  - クロスオリジンリソースのタイミング制限と対応方法
+- リソースごとに、取得にかかった時間を計測する。
+  - `performance.getEntriesByType('resource')` とその戻り値
+  - クロスオリジンのリソースに対する計測値の制限と、対応方法
 
 ### 7.3. HTTP キャッシュと Service Worker (重要度: 4)
 
