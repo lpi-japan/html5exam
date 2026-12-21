@@ -114,17 +114,17 @@
 
 #### 詳細
 - 状態の置き場所の選択とトレードオフを理解している。
-  - DOM・JavaScript 変数・URL・Web Storage・サーバのどこに状態を持たせるか
+  - DOM、JavaScript 変数、URL、Web Storage、サーバのどこに状態を持たせるか
 - 状態ごとに、サーバとブラウザのどちらが持つ値を正とするかを決める。
   - サーバ側を正とする状態、ブラウザだけが持つ状態 (入力中の値、メニューの開閉など)
 - クライアント内の状態と表示の同期の考え方を理解している。
   - 状態を単一の情報源として表示を追従させる構成と、表示箇所を個別に書き換える手続き的な DOM 更新の対比
 - オブジェクトの読み書きに処理を割り込ませて、状態の変更を検知する仕組みを理解している。 <!-- 要調整: フレームワークの内部で使われる仕組みで、ユーザーが直接書く場面は少ない。この試験で問う必要があるかを見直す -->
-  - `Proxy` の `get`・`set` トラップ、トラップで割り込める操作の範囲
+  - `Proxy` の `get` と `set` のトラップ、トラップで割り込める操作の範囲
 - DOM の変化通知を利用する。 <!-- 要調整: 3 つの API の列挙で、状態と表示の同期という副題の話題から離れている。置き場所と、問う内容を見直す -->
-  - `MutationObserver`, `IntersectionObserver`, `ResizeObserver`
-- History API で、画面の状態と URL・履歴を対応づける。
-  - `pushState()`, `replaceState()`, `popstate` イベント
+  - `MutationObserver`、`IntersectionObserver`、`ResizeObserver`
+- History API で、画面の状態を、URL と履歴に対応づける。
+  - `pushState()`、`replaceState()`、`popstate` イベント
   - 書き換えた URL を直接開いた場合や再読み込みした場合に、サーバが返すレスポンス
 - 複数のタブやウィンドウの間で、状態の変化を伝える。 <!-- 仮追加: 新しく足した行 -->
   - `storage` イベント、`BroadcastChannel`
@@ -174,7 +174,7 @@
 
 #### 詳細
 - 複数の Promise の合成を理解している。
-  - `Promise.all()`, `Promise.race()`, `Promise.allSettled()`, `Promise.any()`
+  - `Promise.all()`、`Promise.race()`、`Promise.allSettled()`、`Promise.any()`
   - `Promise.prototype.finally()`
 - リクエストのタイムアウト・中断を制御する。
   - `AbortController` と `AbortSignal`
@@ -195,15 +195,15 @@
 </div></details>
 
 #### 概要
-- WebSocket・Server-Sent Events・WebRTC・Push API の特性の違いを理解し、要件に応じて技術を選択できる。
+- WebSocket、Server-Sent Events、WebRTC、Push API の特性の違いを理解し、要件に応じて技術を選択できる。
 - WebSocket と Server-Sent Events による通信を実装できる。
 
 #### 詳細
 - 通信方向・接続形態の違い (双方向・サーバプッシュ・ピアツーピア) を比較し、用途に応じて使い分ける。
 - WebSocket による双方向通信の基本 (接続・送受信・主なイベント) を理解している。
-  - `WebSocket`, `send()`, `onopen`, `onmessage`
+  - `WebSocket`、`send()`、`onopen`、`onmessage`
 - Server-Sent Events によるサーバプッシュの基本を理解している。 <!-- 要調整: 接続が切れたときの動作 (切断の検知、再接続、受信の再開) を、WebSocket の行と合わせて 2 段目に足す案がある -->
-  - `EventSource`, `onmessage`, `onerror`
+  - `EventSource`、`onmessage`、`onerror`
 - WebRTC (ブラウザ間通信とシグナリングの必要性) と Push API (Service Worker 連携のプッシュ通知) の概要を理解している。 <!-- 要調整: 名称と役割の理解にとどまる行で、教訓を問う想定が弱い。WebRTC は、接続の確立にサーバが果たす役割 (手元のネットワークではつながっても、ユーザーの環境によっては中継がないとつながらない) を問う行に書き直す案がある。Push API と行を分ける -->
 
 ### 2.3. リクエストの再送・二重送信・更新の競合 (重要度: 2)
@@ -235,7 +235,7 @@
 
 <details><summary>メモ</summary><div>
 
-- REST・GraphQL・gRPC といった通信様式の比較や、OpenAPI・JSON Schema の仕様の細部は扱わない。REST と OpenAPI は、フロントエンドが前提にするサーバ側 API の形を読むための代表例として置く。
+- REST、GraphQL、gRPC といった通信様式の比較や、OpenAPI や JSON Schema の仕様の細部は扱わない。REST と OpenAPI は、フロントエンドが前提にするサーバ側 API の形を読むための代表例として置く。
 - クライアント側とサーバ側の検証の分担 (クライアント側の検証だけでは足りないこと) は、プログラミング レベル 1 で扱う。本節は、それを前提に、検証の根拠となる API の形と、検証エラーの扱いを問う。
 - 出力時のエスケープとサニタイズは 4.1、リクエストを送ったユーザーに権限があるかの確認 (認可) は 3.2 で扱う。
 
@@ -248,12 +248,12 @@
 #### 詳細
 - REST で資源を URL と HTTP メソッドに対応づけた API を読み取れる。
   - コレクションと個別資源を表す URL、GET / POST / PUT / PATCH / DELETE の使い分け <!-- 要調整: 「使い分け」だけでは、レベル 1 の「GET と POST の典型的な使い分け」と区別がつきにくい。資源への操作 (取得、作成、置き換え、一部の変更、削除) との対応、と書く案がある -->
-  - 成功レスポンス (200・201・204) と、クライアント側の誤りを示すレスポンス (400・404・409・422) の使い分け
+  - 成功レスポンス (200、201、204) と、クライアント側の誤りを示すレスポンス (400、404、409、422) の使い分け
 - OpenAPI 文書からリクエスト・レスポンスの形を読み取れる。
   - パス・メソッドごとのパラメータ、リクエストボディとレスポンスのスキーマ、エラーレスポンスの定義
   - 文書に定義された必須項目・型と、実際に送るリクエストの対応
 - スキーマ (JSON Schema 等) に書かれた制約と、クライアント側の検証手段との対応を理解している。
-  - 型・必須・列挙・形式 (`type`・`required`・`enum`・`format`) と、HTML 制約属性・制約検証 API での対応
+  - 型・必須・列挙・形式 (`type`、`required`、`enum`、`format`) と、HTML 制約属性・制約検証 API での対応
   - 同じスキーマがサーバ側の受信後検証にも使われること <!-- 要調整: 型アノテーション (1.3) の「外部から受け取る値の扱い」と近い。どちらで何を問うかを書き分ける -->
 - API エラーと UI の整合を理解している。
   - 検証エラーの分類 (項目単位・フォーム単位・システムエラー) とユーザーへの提示
@@ -262,7 +262,7 @@
 
 <details><summary>メモ</summary><div>
 
-- パスワード認証とセッション Cookie、Cookie の属性 (`Secure`, `HttpOnly`, `SameSite`)、送られてきた値の検証は、プログラミング レベル 1 で扱う。
+- パスワード認証とセッション Cookie、Cookie の属性 (`Secure`、`HttpOnly`、`SameSite`)、送られてきた値の検証は、プログラミング レベル 1 で扱う。
 
 </div></details>
 
@@ -278,9 +278,9 @@
 - 認証状態をトークンとして持つ方式と、認証を外部の ID プロバイダに任せる方式について、ブラウザ・自前サーバ・外部サービスの役割と、トークンの保存場所の選び方を説明できる。
 
 #### 詳細
-- JWT を用いたトークン認証を理解している。 <!-- 要調整: 1 行に、送信と検証、保存場所の選択、セッション Cookie との違いの 3 つの話が入っている。行を分ける案がある。保存場所の「XSS・CSRF に対する露出」は、レベル 1 の「Web Storage と HttpOnly Cookie の、スクリプトからの到達性の違い」と書き分ける -->
+- JWT を用いたトークン認証を理解している。 <!-- 要調整: 1 行に、送信と検証、保存場所の選択、セッション Cookie との違いの 3 つの話が入っている。行を分ける案がある。保存場所の「XSS、CSRF に対する露出」は、レベル 1 の「Web Storage と HttpOnly Cookie の、スクリプトからの到達性の違い」と書き分ける -->
   - `Authorization` ヘッダーによる送信、署名による改ざん検知、有効期限
-  - バックエンド構成やセキュリティ要件に応じたトークン保存場所 (Cookie / Web Storage / メモリ上) の選択とトレードオフ (XSS・CSRF に対する露出、タブごとのセッション独立性、静的ホスティング等での制約)
+  - バックエンド構成やセキュリティ要件に応じたトークン保存場所 (Cookie / Web Storage / メモリ上) の選択とトレードオフ (XSS や CSRF に対する露出、タブごとのセッション独立性、静的ホスティング等での制約)
   - セッション Cookie (プログラミング レベル 1) との違い (サーバ側に状態を持たない)
 - 外部の ID プロバイダにログインを任せる流れを、ブラウザから見える範囲で理解している。
   - ID プロバイダへのリダイレクトと戻り (OIDC)
@@ -333,13 +333,13 @@
   - エスケープ処理 (`innerHTML` の使用を避ける、テンプレートエンジンの活用)
   - サニタイズライブラリの利用 (DOMPurify など)
 - コンテンツセキュリティポリシー (CSP) の基本概念と設定方法を理解している。
-  - `Content-Security-Policy` ヘッダーの構文と主要ディレクティブ (`default-src`, `script-src`, `style-src` など)
-  - レポート専用モード (`report-uri`, `report-to`)
+  - `Content-Security-Policy` ヘッダーの構文と主要ディレクティブ (`default-src`、`script-src`、`style-src` など)
+  - レポート専用モード (`report-uri`、`report-to`)
 - Trusted Types による危険な DOM 代入の制約を理解している。
   - CSP の `require-trusted-types-for`、ポリシー名の指定
   - 信頼できる代入経路の概念と、CSP ディレクティブとの関係
 - WAF / WAAP が、アプリの手前でリクエストを検査・遮断することを知っている。
-  - アプリ側の対策 (CSP・エスケープ) との守備範囲の違い
+  - アプリ側の対策 (CSP、エスケープ) との守備範囲の違い
 
 ### 4.2. なりすましのリクエストと埋め込みへの対策 (重要度: 2)
 
@@ -369,7 +369,7 @@
   - `Strict-Transport-Security` (HSTS)
 - ブラウザが、レスポンスの種類を中身から推測するのを止める。 <!-- 要調整: 本節の話題 (通信の保護、オリジン間のやり取り) と合わない。スクリプト混入への対策 (4.1) へ移す案がある -->
   - `X-Content-Type-Options`
-- 異なる閲覧コンテキスト (ウィンドウ・`iframe`) 間でメッセージを送受信する。
+- 異なる閲覧コンテキスト (ウィンドウと `iframe`) の間でメッセージを送受信する。
   - `window.postMessage()` と `message` イベント
   - 受信側での `origin` 検証と、送信側での `targetOrigin` 指定
   - 埋め込みウィジェットや別ウィンドウとの連携への適用
@@ -392,7 +392,7 @@
 - 導入済みパッケージの更新を理解している。
   - `npm update`
   - `package.json` のバージョン範囲が更新時に取り込む範囲を決めること
-- ロックファイルが意図しないバージョンの混入を防ぐ役割を理解している。 <!-- 要調整: プログラミング レベル 1 に `package.json`, `package-lock.json` の行があり、どちらが何を問うかが文面にない。レベル 1 は存在と生成、レベル 2 は役割、と書き分ける -->
+- ロックファイルが意図しないバージョンの混入を防ぐ役割を理解している。 <!-- 要調整: プログラミング レベル 1 に `package.json`、`package-lock.json` の行があり、どちらが何を問うかが文面にない。レベル 1 は存在と生成、レベル 2 は役割、と書き分ける -->
 - 依存パッケージの既知の脆弱性について、報告を読んで更新の要否を判断できる。
   - `npm audit` の出力、影響を受けるバージョン範囲
 - CDN から読み込むスクリプトの改ざんを検知する仕組みを理解している。
@@ -417,9 +417,9 @@
   - `all` プロパティによる全プロパティの一括リセット
 - カスケードレイヤー (`@layer`) でスタイルの優先順位の塊を制御する。
   - `@layer` の宣言、`@layer` 内へのルールの配置、無名レイヤー
-  - レイヤー順序と詳細度・`!important` との関係
-- 擬似クラス関数による要素選択と、詳細度の扱いを読み取れる。 <!-- 仮追加: 実務頻度が高いが本文に無い。配置は 4.2・4.3・束ね直し後の副題のいずれかで未確定 -->
-  - `:is()`, `:where()`
+  - レイヤーの順序と、詳細度や `!important` との関係
+- 擬似クラス関数による要素選択と、詳細度の扱いを読み取れる。 <!-- 仮追加: 実務頻度が高いが本文に無い。配置は 4.2、4.3、束ね直し後の副題のいずれかで未確定 -->
+  - `:is()`、`:where()`
   - `:has()`
 
 ### 5.2. 部品単位のレイアウト (重要度: 4)
@@ -431,10 +431,10 @@
 - 部品が置かれる場所によって幅が変わるとき、スタイルの切り替えの基準としてビューポートと親要素のどちらを使うべきかを判断できる。 <!-- 要調整: 未記載の教訓候補: 宣言した要素自身には適用されないこと、名前付きコンテナ、コンテナ相対単位。部品の中身を親のグリッドにそろえるサブグリッドを足す案もある -->
   - メディアクエリ、コンテナクエリ (`@container`、`container-type`)
 - 列幅・列数・余白が画面幅に応じて変わるトラック定義を指定する。
-  - `minmax()`, `auto-fit`, `auto-fill` <!-- CSS Grid Layout Module Level 1 -->
+  - `minmax()`、`auto-fit`、`auto-fill` <!-- CSS Grid Layout Module Level 1 -->
 - 領域名と HTML 要素の対応を指定する。
   - `grid-template-areas` <!-- CSS Grid Layout Module Level 1 -->
-- `calc()`, `clamp()` を使い、寸法や余白を動的に設定する。 <!-- 要調整: 2つの関数が1行に同居している -->
+- `calc()`、`clamp()` を使い、寸法や余白を動的に設定する。 <!-- 要調整: 2つの関数が1行に同居している -->
 
 ### 5.3. Web コンポーネントと Shadow DOM (重要度: 4)
 
@@ -448,13 +448,13 @@
 - Web 標準のカスタム要素と Shadow DOM によって、特定のフレームワークに依存しない部品を作る仕組みを理解し、部品の内側と外側の間で、スタイルやイベントがどう伝わるかを読み取れる。
 
 #### 詳細
-- カスタム要素や Shadow DOM を使い、再利用可能な部品を実装する。 <!-- 要調整: 2 段目が前提にするクラスの継承 (`extends`, `super`) の行が、レベル 1 にも レベル 2 にもない -->
+- カスタム要素や Shadow DOM を使い、再利用可能な部品を実装する。 <!-- 要調整: 2 段目が前提にするクラスの継承 (`extends`、`super`) の行が、レベル 1 にも レベル 2 にもない -->
   - `HTMLElement` を継承したクラスとしてのカスタム要素の定義
 - Shadow DOM の内側と外側の間で、スタイルがどう適用されるかを読み取れる。 <!-- 要調整: Shadow DOM の内側に置いた入力欄が、フォームの送信でどう扱われるかを足す案がある -->
   - 外側のセレクタ、継承されるプロパティ、CSS カスタムプロパティ
-  - Shadow DOM 固有の CSS 疑似クラスと疑似要素 (`:host`, `:host()`, `::slotted()` など) <!-- CSS Scoping Module Level 1 -->
+  - Shadow DOM 固有の CSS 疑似クラスと疑似要素 (`:host`、`:host()`、`::slotted()` など) <!-- CSS Scoping Module Level 1 -->
 - 部品の雛形と差し込み位置をマークアップで宣言する。 <!-- 仮追加: `::slotted()` のみで要素・複製手順が無い。配置は 4.4 のままでよいか未確定 -->
-  - `<template>`, `<slot>`, `cloneNode()`
+  - `<template>`、`<slot>`、`cloneNode()`
 - 部品の内側で起きたことを、カスタムイベントで外側に伝える。
   - `CustomEvent`、Shadow DOM の境界を越えるイベントと越えないイベント
 
@@ -471,18 +471,18 @@
   - 開いたときの移動先、閉じたときの復帰
   - ダイアログの外への移動の制限 (フォーカストラップ)
 - `<dialog>` 要素と `inert` 属性が、フォーカスと支援技術に対して行う処理を理解している。
-  - `showModal()`, `close()` と、関連するイベント
+  - `showModal()`、`close()` と、関連するイベント
   - `inert` 属性による、操作と読み上げの対象からの除外
 - 画面上の状態の変化に合わせて、支援技術に伝える属性を更新する。
   - 開閉の状態 (`aria-expanded`) と、対象の指定 (`aria-controls`)
-  - 選択の状態 (`aria-selected`, `aria-checked`) と、ネイティブの属性との食い違い
+  - 選択の状態 (`aria-selected`、`aria-checked`) と、ネイティブの属性との食い違い
 - 複合ウィジェットを、決まったキーボード操作で使えるように実装する。
-  - `role` 属性による構成: `tablist` / `tab` / `tabpanel`, `menu` など
+  - `role` 属性による構成: `tablist` / `tab` / `tabpanel`、`menu` など
   - `Tab` キーによる移動と、矢印キーによるウィジェット内の移動の使い分け
   - W3C ARIA Authoring Practices Guide (APG) の操作の型
 - 画面の一部が変わったことを、支援技術に通知する。
-  - `aria-live` 属性と、値 (`polite`, `assertive`) の選択
-  - ライブリージョンの `role`: `alert`, `status`
+  - `aria-live` 属性と、値 (`polite`、`assertive`) の選択
+  - ライブリージョンの `role`: `alert`、`status`
 
 ### 6.2. アニメーションとスクロールの制御 (重要度: 3)
 <!-- 仮追加: 新設の副題 -->
@@ -500,16 +500,16 @@
 #### 詳細
 - 処理の進行中や待機中であることを示す、繰り返しのアニメーションを実装する。
   - `@keyframes` による、段階ごとの変化の定義
-  - `animation-*` (`duration`, `iteration-count`, `delay`, `fill-mode`) による、繰り返しと、終了時の状態の保持
+  - `animation-*` (`duration`、`iteration-count`、`delay`、`fill-mode`) による、繰り返しと、終了時の状態の保持
 - 表示・非表示の切り替えを、離散プロパティを含めてトランジションさせる。
   - `transition-behavior: allow-discrete`
 - アニメーションの終わりを JavaScript のイベントで検知し、要素の削除や状態の切り替えを実行する。
-  - `transitionend`, `animationend` イベント
+  - `transitionend`、`animationend` イベント
   - アニメーションが中断・再実行されたときの、イベントの発生の有無と回数
 - スクロールの動きと止まる位置を、CSS で指定する。
   - なめらかな移動 (`scroll-behavior`) <!-- CSS Overflow Module Level 3 -->
-  - 止まる位置の調整 (`scroll-margin`, `scroll-padding`) <!-- CSS Scroll Snap Module Level 1 -->
-  - 区切りのよい位置で止める指定 (`scroll-snap-type`, `scroll-snap-align`) <!-- CSS Scroll Snap Module Level 1 -->
+  - 止まる位置の調整 (`scroll-margin`、`scroll-padding`) <!-- CSS Scroll Snap Module Level 1 -->
+  - 区切りのよい位置で止める指定 (`scroll-snap-type`、`scroll-snap-align`) <!-- CSS Scroll Snap Module Level 1 -->
 
 ### 6.3. ユーザーの設定と地域への適応 (重要度: 3)
 
@@ -524,7 +524,7 @@
   - `forced-colors` によるハイコントラスト環境への対応
 - 言語や地域 (ロケール) に応じて、データを整形・比較する。
   - 文字列の比較と並べ替え (`Intl.Collator`)
-  - 数値と日時の整形 (`Intl.NumberFormat`, `Intl.DateTimeFormat`)
+  - 数値と日時の整形 (`Intl.NumberFormat`、`Intl.DateTimeFormat`)
 
 ### 6.4. 検索・共有のための情報 (重要度: 2)
 
@@ -562,23 +562,23 @@
 
 #### 詳細
 - 読み込みの優先度と遅延を制御し、初期表示を最適化する。
-  - `loading="lazy"` による画像・iframe の遅延読み込み
+  - `loading="lazy"` による、画像と `iframe` の遅延読み込み
   - レンダリングをブロックしない CSS の読み込み設計 (初期表示に必要なスタイルの先行適用)
-  - 文書レベルのリソースヒント (`<link rel="preload">`, `prefetch`, `modulepreload`, `preconnect`, `dns-prefetch`) と `fetchpriority` 属性による取得優先度の指定 (メディア要素の `preload` 属性はマークアップ レベル 1 で扱う)
+  - 文書レベルのリソースヒント (`<link rel="preload">`、`prefetch`、`modulepreload`、`preconnect`、`dns-prefetch`) と `fetchpriority` 属性による取得優先度の指定 (メディア要素の `preload` 属性はマークアップ レベル 1 で扱う)
 - Web フォントを、使う文字の範囲ごとに分けて配信する。
   - `unicode-range` によるサブセット化
 - 要素の寸法やスクロール位置を、レイアウトの再計算を抑えて取得する。
-  - `getBoundingClientRect()`, `scrollIntoView()`
-  - `resize`・`scroll` イベント処理と、Observer 系 API との使い分け
+  - `getBoundingClientRect()`、`scrollIntoView()`
+  - `resize`、`scroll` イベントの処理と、Observer 系 API との使い分け
   - 短い間隔で続くイベントに対する、処理の間引き (デバウンス、スロットル)
 - 動かすプロパティによって、ほかの要素の配置の計算をやり直すかどうかが変わることを理解している。 <!-- 要調整: 元の行は、ブラウザの実装の用語 (コンポジタ) に寄っていた。仕様から言える範囲 (配置に影響するかどうか) に書き直した。合成の段階だけで動くことまで扱うかは未決 -->
   - レイアウト (リフロー) とペイントの違い
-  - `transform`, `opacity`, `will-change`
+  - `transform`、`opacity`、`will-change`
 - 画面の描画に合わせたタイミングで、表示の更新を実行する。
-  - `requestAnimationFrame()`, `cancelAnimationFrame()`
+  - `requestAnimationFrame()`、`cancelAnimationFrame()`
   - `setInterval()` との違い、リフレッシュレートとの関係
 - ページが見えていない間の処理や通信を止める。
-  - `document.visibilityState`, `document.hidden`, `visibilitychange` イベント
+  - `document.visibilityState`、`document.hidden`、`visibilitychange` イベント
 - 時間のかかる処理を Web Worker へ移し、メインスレッドとデータを受け渡す。 <!-- 要調整: 読み込みや描画を速くする仕組みではなく、重い処理の間も操作に応答できるようにする仕組み。副題名に、応答の話が入っていない。副題名を見直す -->
   - `Worker` コンストラクタ、`postMessage()`、`onmessage`
   - 転送可能オブジェクト (Transferable objects)
@@ -600,8 +600,8 @@
   - タイムライン記録に基づくレンダリング負荷の分析
   - ウォーターフォール表示によるリソース取得の遅延要因の分析
 - 処理の区間に名前を付けて、かかった時間を計測する。
-  - `performance.mark()`, `performance.measure()`
-  - `performance.getEntriesByType()`, `performance.getEntriesByName()`
+  - `performance.mark()`、`performance.measure()`
+  - `performance.getEntriesByType()`、`performance.getEntriesByName()`
 - ページの読み込みにかかった時間を、段階ごとに計測する。
   - `performance.getEntriesByType('navigation')` とその戻り値
   - 名前解決、接続の確立、リクエスト、レスポンス、DOM の処理の各段階
@@ -627,17 +627,17 @@
 - キャッシュの無効化・再取得のタイミング設計を理解している。
   - HTTP レスポンスヘッダー (`Cache-Control` 等) によるキャッシュ方針の設計
   - 強いキャッシュと再検証の使い分け
-  - ブラウザ・共有キャッシュ (CDN 等) ・オリジン間の関係
+  - ブラウザ、共有キャッシュ (CDN 等)、オリジンの間の関係
   - 更新後の無効化と再取得のタイミング
   - 内容に応じてファイル名を変える方法と、保存期間の組み合わせ
 - 要件 (最新の取得を確実にする、負荷を抑える、オフライン寄りを許容する等) に応じてキャッシュの扱いを選択し、副作用を読み取れる。
-  - Fetch の `cache` モード: `default`, `no-store`, `no-cache`, `reload`, `force-cache`, `only-if-cached`
+  - Fetch の `cache` モード: `default`、`no-store`、`no-cache`、`reload`、`force-cache`、`only-if-cached`
 - Service Worker の登録とライフサイクル (`install` / `activate` / `fetch`) を理解している。
   - `navigator.serviceWorker.register()`
 - Cache Storage によるリソースのキャッシュと取得の基本を理解している。
-  - `caches`, `Cache`
+  - `caches`、`Cache`
 - Indexed Database API の特徴と Web Storage との違いを理解し、オブジェクトストアを読み書きする。 <!-- 要調整: 構造を変えるときの版の扱い (`onupgradeneeded`) が未記載。保存領域が、容量やユーザーの操作で消えうることを足す案がある -->
-  - `IDBFactory.open()`, `IDBDatabase`, `createObjectStore()`
+  - `IDBFactory.open()`、`IDBDatabase`、`createObjectStore()`
 
 ## 8. 変更の確認とデプロイ
 
@@ -691,13 +691,13 @@
 #### 詳細
 - ユーザーが選択、またはドロップしたファイルを受け取り、種類と大きさを確かめる。 <!-- 要調整: ファイルの受け取りに限る。要素間のデータの受け渡しは、プログラミング レベル 1 で扱う -->
   - `<input type="file">` の `files`、ドロップ時の `DataTransfer` の `files`
-  - `File` の `name`, `type`, `size`、`accept` 属性
+  - `File` の `name`、`type`、`size`、`accept` 属性
 - ファイルの内容を、用途に合う形で読み込む。
-  - 文字列、バイト列としての読み込み (`text()`, `arrayBuffer()`, `FileReader`)
-  - 表示用の URL の作成と解放 (`URL.createObjectURL()`, `URL.revokeObjectURL()`)
+  - 文字列、バイト列としての読み込み (`text()`、`arrayBuffer()`、`FileReader`)
+  - 表示用の URL の作成と解放 (`URL.createObjectURL()`、`URL.revokeObjectURL()`)
 - バイナリデータの型と、文字列との変換を理解している。
-  - `Blob`, `ArrayBuffer`, `TypedArray`
-  - Base64 (`btoa()` / `atob()`) と、文字コードの変換 (`TextEncoder`, `TextDecoder`)
+  - `Blob`、`ArrayBuffer`、`TypedArray`
+  - Base64 (`btoa()` / `atob()`) と、文字コードの変換 (`TextEncoder`、`TextDecoder`)
 
 ### 9.2. 図表と映像の描画・再生 (重要度: 4)
 
@@ -710,15 +710,15 @@
   - `play()` の戻り値、`pause()`
   - ユーザーの操作なしの再生に対する、ブラウザの制限
 - 再生と読み込みの状態を、イベントから取得して、画面に反映する。
-  - `playing`, `waiting`, `canplay`, `ended`, `error` イベント
+  - `playing`、`waiting`、`canplay`、`ended`、`error` イベント
   - メタデータの読み込み (`loadedmetadata`) と、`duration`
 - Canvas に、図形、画像、動画のフレームを描画する。
-  - コンテキストの取得から、パスの定義、塗りまでの流れ (`getContext('2d')`, `beginPath()`, `arc()`, `fill()`)
+  - コンテキストの取得から、パスの定義、塗りまでの流れ (`getContext('2d')`、`beginPath()`、`arc()`、`fill()`)
   - 画像や動画のフレームの描画 (`drawImage()`)
-  - 描画の状態の保存と復元 (`save()`, `restore()`)
-  - 表示の寸法と、描画する画素数 (`width`・`height` 属性、`devicePixelRatio`)
+  - 描画の状態の保存と復元 (`save()`、`restore()`)
+  - 表示の寸法と、描画する画素数 (`width` と `height` の属性、`devicePixelRatio`)
 - Canvas に描画した内容を、保存や送信のために取り出す。
-  - 取り出す形の違い: 画像ファイルのデータ (`toBlob()`, `toDataURL()`)、画素の値 (`getImageData()`)
+  - 取り出す形の違い: 画像ファイルのデータ (`toBlob()`、`toDataURL()`)、画素の値 (`getImageData()`)
   - 別オリジンの画像や動画を描いた場合の、取り出しの制限と、`crossorigin` 属性
 - Canvas と SVG の特性 (ラスタ／ベクター、DOM の有無、スタイリング・イベントの扱い) を比較し、用途に応じて使い分ける。
 
@@ -761,8 +761,8 @@
 - Web アプリケーションを動かすネットワークやサーバの側で行われる監視・遮断、脆弱性診断、記録について、名称と役割、クライアントから見える現れ方を知っている。
 
 #### 詳細
-- DMZ・IDS / IPS といったネットワーク境界の仕組みと、Web システムの配置の関係を知っている。
-  - 公開面 (Web サーバ) と内部 (API・データストア) の分け方、監視・遮断がブラウザからはタイムアウトやエラーレスポンスとして見えること
+- DMZ、IDS / IPS といったネットワーク境界の仕組みと、Web システムの配置の関係を知っている。
+  - 公開面 (Web サーバ) と内部 (API、データストア) の分け方、監視・遮断がブラウザからはタイムアウトやエラーレスポンスとして見えること
 - 脆弱性診断の種類と、開発工程のどこで何を対象に行うかを知っている。
   - ソースコードの静的検証、動作中のアプリに対する動的診断・ペネトレーションテスト
 - 障害を追うときに、ブラウザとサーバのどちらに何が残るかを知っている。
@@ -777,8 +777,8 @@
   - `hreflang` 属性によるコンテンツ代替言語指定
   - 言語固有のタイポグラフィ考慮
 - 多段組レイアウトを実装できる。 <!-- 要調整: プロパティ名のカタログ暗記になりやすい。レイアウト要件から選ばせる問いにできるか --> <!-- 削除候補: 置き場所と採否を検討する -->
-  - 基本プロパティ: `column-count`, `column-width`, `column-gap`, `column-rule` <!-- CSS Multi-column Layout Module Level 1 -->
-  - 段組コンテンツのバランス調整: `column-fill`, <!-- CSS Multi-column Layout Module Level 1 -->
+  - 基本プロパティ: `column-count`、`column-width`、`column-gap`、`column-rule` <!-- CSS Multi-column Layout Module Level 1 -->
+  - 段組コンテンツのバランス調整: `column-fill` <!-- CSS Multi-column Layout Module Level 1 -->
   - スパニング: `column-span` <!-- CSS Multi-column Layout Module Level 1 -->
 - CSS Shapes を利用できる。 <!-- 削除候補: 置き場所と採否を検討する -->
   - `shape-outside` <!-- CSS Shapes Module Level 1 -->
@@ -787,7 +787,7 @@
 - コンテナクエリの制限事項やブラウザ対応状況を理解している。 <!-- 削除候補: ブラウザ対応状況は時期で正解が変わる。制限事項が何を指すか不明。未対応時の挙動(無視・フォールバック)なら問える --> <!-- 削除候補: 置き場所と採否を検討する -->
 - ネスティングの制限事項やブラウザ対応状況を理解している。 <!-- 削除候補: ブラウザ対応状況は時期で正解が変わる。制限事項が何を指すか不明 --> <!-- 削除候補: 置き場所と採否を検討する -->
   - PostCSS や Sass などのプリプロセッサとの違い <!-- 要調整: ツールとの比較で、どの教訓を問うのか不明 -->
-- ストリーミングプロトコルとフォーマットを理解している。 <!-- 削除候補: HLS・DASH・MSE -->
+- ストリーミングプロトコルとフォーマットを理解している。 <!-- 削除候補: HLS、DASH、MSE -->
   - HLS、DASH、CMAF 形式
   - Media Source Extensions
   - `preload`属性とバッファリング
@@ -796,24 +796,24 @@
 - 可変フォント技術を理解している。 <!-- CSS Fonts Module Level 4 --> <!-- 削除候補: 可変フォントの軸 -->
   - OpenType 可変フォント仕様 (OpenType Font Variations) に基づくデザイン軸
   - `font-variation-settings` プロパティの構文と使用法
-  - 登録済み軸 (`wght`, `wdth`, `slnt`, `ital`, `opsz`) と CSS 対応プロパティ
-- Map オブジェクト, Set オブジェクトのデータモデルを理解し、Object・配列との使い分けを判断する。 <!-- 削除候補: Map・Set -->
+  - 登録済み軸 (`wght`、`wdth`、`slnt`、`ital`、`opsz`) と CSS 対応プロパティ
+- Map オブジェクトと Set オブジェクトのデータモデルを理解し、Object、配列との使い分けを判断する。 <!-- 削除候補: Map、Set -->
   - キーの扱い、要素の順序、一意性、検索にかかる時間
 - generator を理解している。 <!-- 削除候補: ジェネレータ -->
   - `function*`
 - Location オブジェクトのプロパティやメソッドの利用方法を理解している。 <!-- 削除候補: 置き場所と採否を検討する -->
-  - プロパティ (href, protocol, host, hostname, port, pathname, search, hash)
-  - メソッド (assign(), replace(), reload())
+  - プロパティ (`href`、`protocol`、`host`、`hostname`、`port`、`pathname`、`search`、`hash`)
+  - メソッド (`assign()`、`replace()`、`reload()`)
 - 性能改善を目的とする個々の手法について、動作原理や有効範囲を大まかに理解している。 <!-- 削除候補: HTTP/3、WebAssembly -->
   - HTTP/3 (QUIC)
   - WebAssembly (概要)
-- WebAssembly が使われる場面を知っている。 <!-- 削除候補: 置き場所と採否を検討する。存在と役割の理解に限定し、テキスト形式 (WAT) ・ツールチェーン・他言語からのビルド手順は扱わない、とするメモがあった -->
+- WebAssembly が使われる場面を知っている。 <!-- 削除候補: 置き場所と採否を検討する。存在と役割の理解に限定し、テキスト形式 (WAT)、ツールチェーン・他言語からのビルド手順は扱わない、とするメモがあった -->
   - 計算量の多い処理の高速化 (画像・動画処理、ゲーム、他言語資産のブラウザ移植等)
 - JavaScript との役割分担の概要を理解している。 <!-- 削除候補: 置き場所と採否を検討する -->
   - JavaScript から読み込まれ呼び出されるモジュールとして動作すること
   - DOM 操作や API 呼び出しは JavaScript 側が担うこと
 - 現在位置の取得と監視の基本を理解している。 <!-- 削除候補: 位置情報は 9.3 の例示に名前だけ残す -->
-  - `getCurrentPosition()`, `watchPosition()`
+  - `getCurrentPosition()`、`watchPosition()`
 - 権限・精度・プライバシー上の注意点を理解している。 <!-- 削除候補: 置き場所と採否を検討する -->
 - MVC などのアプリケーション構造の呼び方と、フロントエンドの部品の対応を知っている。 <!-- 削除候補: 定義や比較は問わない、とするメモがあり、問う内容が決まらない。インフラ側の防御と運用 (10.1) の話題とも合わない -->
-  - 表示 (View) ・状態 (Model) ・リクエストの振り分け (Controller) に当たる部品
+  - 表示 (View)、状態 (Model)、リクエストの振り分け (Controller) に当たる部品
