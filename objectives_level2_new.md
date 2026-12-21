@@ -680,17 +680,19 @@
 ### 9.1. ファイルの受け取りと加工 (重要度: 2)
 
 #### 概要
-- ローカルファイル・バイナリデータの読み書き（ファイル選択およびドラッグ＆ドロップによる受け取りを含む）の基本を理解している。
+- ユーザーが選択、またはドロップしたファイルを受け取り、内容を読み込める。
+- ファイルや通信で受け取ったバイナリデータを、用途に合う型や文字列に変換できる。
 
 #### 詳細
-- File API で、選択されたローカルファイルを読み込む（セキュリティ上の制限を含む）。
-  - `FileList`, `FileReader`, `readAsText()`, `readAsDataURL()`
-  - `<input type="file">` による選択との関係
-- ドラッグ＆ドロップと File API を組み合わせ、ドロップされたローカルファイルを読み込む。 <!-- 要調整: ファイルの受け取りに限る。要素間のデータの受け渡しは、プログラミング レベル 1 で扱う -->
-  - `DataTransfer` / `DataTransferItemList` から `File` / `FileList` を得る流れ
-- バイナリデータの基本型と代表的な形式変換を理解している。
-  - `ArrayBuffer`, `TypedArray`, `Blob`
-  - `blob.arrayBuffer()`, `btoa()` / `atob()` の用途
+- ユーザーが選択、またはドロップしたファイルを受け取り、種類と大きさを確かめる。 <!-- 要調整: ファイルの受け取りに限る。要素間のデータの受け渡しは、プログラミング レベル 1 で扱う -->
+  - `<input type="file">` の `files`、ドロップ時の `DataTransfer` の `files`
+  - `File` の `name`, `type`, `size`、`accept` 属性
+- ファイルの内容を、用途に合う形で読み込む。
+  - 文字列、バイト列としての読み込み（`text()`, `arrayBuffer()`, `FileReader`）
+  - 表示用の URL の作成と解放（`URL.createObjectURL()`, `URL.revokeObjectURL()`）
+- バイナリデータの型と、文字列との変換を理解している。
+  - `Blob`, `ArrayBuffer`, `TypedArray`
+  - Base64（`btoa()` / `atob()`）と、文字コードの変換（`TextEncoder`, `TextDecoder`）
 
 ### 9.2. 図表と映像の描画・再生 (重要度: 4)
 
