@@ -489,22 +489,22 @@
 </div></details>
 
 #### 概要
-- キーフレームによる自律・反復的なアニメーションや離散値の遷移を実装し、JavaScript イベントと連動させた UI のライフサイクル制御を行える。
+- 状態を示すアニメーションと、表示・非表示の切り替えのアニメーションを実装し、その終わりに合わせて後続の処理を実行できる。
 - スクロールの動きと停止位置を、CSS で指定できる。
 
 #### 詳細
-- 処理の進行中や待機状態を示す自律・反復アニメーションを実装する。
-  - `@keyframes` による多段階の変化定義
-  - `animation-*`（`duration`, `iteration-count`, `delay`, `fill-mode`）を用いたループや終了状態の保持
-- 表示・非表示の切り替えにおいて、離散プロパティを含む滑らかなトランジションを制御する。
+- 処理の進行中や待機中であることを示す、繰り返しのアニメーションを実装する。
+  - `@keyframes` による、段階ごとの変化の定義
+  - `animation-*`（`duration`, `iteration-count`, `delay`, `fill-mode`）による、繰り返しと、終了時の状態の保持
+- 表示・非表示の切り替えを、離散プロパティを含めてトランジションさせる。
   - `transition-behavior: allow-discrete`
-- アニメーションの進行・完了を JavaScript イベントで検知し、UI の状態変化や後続処理と連動させる。
-  - `transitionend`, `animationend` イベントによる DOM 要素の破棄・後処理や状態クラスの切り替え
-  - 処理の中断や再実行に伴うイベントの重複・未発火への配慮
-- スムーススクロールと位置制御・スナップを実装する。
-  - `scroll-behavior` <!-- CSS Overflow Module Level 3 -->
-  - `scroll-margin`, `scroll-padding` <!-- CSS Scroll Snap Module Level 1 -->
-  - `scroll-snap-type`, `scroll-snap-align` <!-- CSS Scroll Snap Module Level 1 -->
+- アニメーションの終わりを JavaScript のイベントで検知し、要素の削除や状態の切り替えを実行する。
+  - `transitionend`, `animationend` イベント
+  - アニメーションが中断・再実行されたときの、イベントの発生の有無と回数
+- スクロールの動きと止まる位置を、CSS で指定する。
+  - なめらかな移動（`scroll-behavior`） <!-- CSS Overflow Module Level 3 -->
+  - 止まる位置の調整（`scroll-margin`, `scroll-padding`） <!-- CSS Scroll Snap Module Level 1 -->
+  - 区切りのよい位置で止める指定（`scroll-snap-type`, `scroll-snap-align`） <!-- CSS Scroll Snap Module Level 1 -->
 
 ### 6.3. ユーザーの設定への適応と代替コンテンツ (重要度: 4)
 
