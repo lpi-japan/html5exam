@@ -78,10 +78,10 @@
 - クライアントとサーバの役割分担と、リクエスト・レスポンスの往復を説明できる。
 - HTTP の基本構成 (メッセージ構造とメソッド) を理解し、用途の違いを比較できる。
   - リクエスト・レスポンスの基本構造 (バージョン 1.1 〜 3 で共通の部分)
-  - リクエストメソッド: GET, POST, PUT, DELETE, HEAD
+  - リクエストメソッド: GET、POST、PUT、DELETE、HEAD
   - GET と POST の典型的な使い分け (リソース取得とデータ送信、キャッシュや履歴への残り方の違い)
 - 主なステータスコードの意味を理解し、表示や遷移の不具合の手がかりにできる。
-  - 成功・リダイレクト・クライアントエラー・サーバエラーの区分 (例: 200, 301/302, 404, 500)
+  - 成功・リダイレクト・クライアントエラー・サーバエラーの区分 (例: 200、301/302、404、500)
   - リダイレクト時にブラウザが次のリクエストをどう発行するかの概要
 - HTTPS による通信の保護の概要を理解している。
   - HTTP との違い (通信内容の保護と改ざん検知の概要)
@@ -118,7 +118,7 @@
 #### 詳細
 - リクエストヘッダとレスポンスヘッダの役割の違いを理解している。
 - 代表的なヘッダとそれにより通信や表示の結果がどう変化するかを理解している。
-  - コンテンツの種類と言語: `Content-Type`, `Accept`, `Content-Language`
+  - コンテンツの種類と言語: `Content-Type`、`Accept`、`Content-Language`
   - キャッシュの制御: `Cache-Control` の概要
 
 ### 1.4. Cookie とセッション (重要度: 3) / 旧 1.1.1
@@ -158,12 +158,12 @@
 #### 詳細
 - 文書全体の宣言とメタデータを適切に構成する。
   - `DOCTYPE` 宣言による標準モードの指定
-  - 文書構造の基本骨格 (`html`, `head`, `body`)
+  - 文書構造の基本骨格 (`html`、`head`、`body`)
   - `<meta>` 要素や `<link>` 要素による文書情報の指定
   - スタイルシート (`<style>`) およびスクリプト (`<script>`) の組み込み
 - セクショニング要素を用途に応じて選択し、論理的なセクションを構成する。
-  - セクショニング要素 (`article`, `section`, `nav`, `aside`) の役割と使い分け
-  - ページの大枠を区切る要素 (`header`, `footer`, `main`) の配置
+  - セクショニング要素 (`article`、`section`、`nav`、`aside`) の役割と使い分け
+  - ページの大枠を区切る要素 (`header`、`footer`、`main`) の配置
   - 汎用コンテナ (`<div>`) によるレイアウト都合の分割と、意味的なセクション分割の違い
 - 見出し階層を論理的に組み立て、破綻なく文書構造を組み立てる。
   - 見出しレベル (`h1`-`h6`) の適切な順序と階層構造 (視覚装飾目的の誤用回避を含む)
@@ -176,19 +176,19 @@
 #### 詳細
 - テキストの意味や強調の度合いに応じた要素を使い分ける。
   - 段落 (`<p>`) と改行 (`<br>`) の適切な使い分け
-  - 言葉自体の重要性や強調を表す要素 (`strong`, `em`) と、単なるキーワード・声色変更 (`b`, `i`) との違い
-  - 引用・出典 (`blockquote`, `q`, `cite`)、重要箇所 (`mark`)、修正 (`ins`, `del`)
-  - プログラムコード・入力 (`code`, `pre`, `kbd`, `samp`) およびルビ (`ruby`, `rt`, `rp`)
+  - 言葉自体の重要性や強調を表す要素 (`strong`、`em`) と、単なるキーワード・声色変更 (`b`、`i`) との違い
+  - 引用・出典 (`blockquote`、`q`、`cite`)、重要箇所 (`mark`)、修正 (`ins`、`del`)
+  - プログラムコード・入力 (`code`、`pre`、`kbd`、`samp`) およびルビ (`ruby`、`rt`、`rp`)
 - リストとグループ化の構造を適切にマークアップする。
-  - 順序なしリスト (`ul`)、順序付きリスト (`ol`)、説明・定義リスト (`dl`, `dt`, `dd`)
+  - 順序なしリスト (`ul`)、順序付きリスト (`ol`)、説明・定義リスト (`dl`、`dt`、`dd`)
   - 段落のグループ化や区切り (`<hr>`)
-  - 図表と、その説明の関連付け (`figure`, `figcaption`)
+  - 図表と、その説明の関連付け (`figure`、`figcaption`)
 - 表構造を意味的に正しく構成し、データ関係を表現する。
-  - 表の基本構成 (`table`, `caption`, `tr`, `th`, `td`)
-  - 表の構造化 (`thead`, `tbody`, `tfoot`)
-  - セル結合 (`colspan`, `rowspan`) および見出しセルの適用範囲 (`scope` 属性)
+  - 表の基本構成 (`table`、`caption`、`tr`、`th`、`td`)
+  - 表の構造化 (`thead`、`tbody`、`tfoot`)
+  - セル結合 (`colspan`、`rowspan`) および見出しセルの適用範囲 (`scope` 属性)
 - リンクによる画面遷移とブラウザのナビゲーション動作を理解している。
-  - `<a>` 要素の基本属性 (`href`, `target`, `download`)
+  - `<a>` 要素の基本属性 (`href`、`target`、`download`)
 - カスタムデータ属性を用いて要素に独自データを付与する。
   - `data-*` 属性による要素へのメタデータ定義と命名規則
 
@@ -218,10 +218,10 @@
 
 #### 詳細
 - 目的に応じてスタイル読み込みの記載方法を使い分ける。
-  - `<link>`, `@import`, `<style>` 要素, `style` 属性
+  - `<link>`、`@import`、`<style>` 要素、`style` 属性
 - セレクタやプロパティを用いてスタイルを適用する要素を選択する。
-  - セレクタ, タイプセレクタ, クラスセレクタ, ID セレクタ, ユニバーサルセレクタ, 属性セレクタ
-  - シンプルセレクタ (疑似クラス) , 疑似要素, 結合子, グループ化
+  - セレクタ、タイプセレクタ、クラスセレクタ、ID セレクタ、ユニバーサルセレクタ、属性セレクタ
+  - シンプルセレクタ (疑似クラス)、疑似要素、結合子、グループ化
 
 ### 3.2. カスケードと継承 (重要度: 3) / 旧 1.2.3
 
@@ -247,7 +247,7 @@
 
 <details><summary>メモ</summary><div>
 
-- より自然な実現方法があるハック的な CSS は積極的に出題しない。z-index でモーダル (→ dialog)、abs + inset props で上下左右中央配置する (→ flex/grid)、など。
+- より自然な実現方法があるハック的な CSS は積極的に出題しない。`z-index` でモーダルを作る (→ `dialog`)、絶対配置と `inset` で上下左右の中央に置く (→ Flexbox、Grid)、など。
 
 </div></details>
 
@@ -260,16 +260,16 @@
   - ブロック要素・インライン要素
   - 領域の概念: マージン、ボーダー、パディング、コンテンツ
 - ボックスモデルに関するプロパティを使い、要素の寸法と余白を制御する。
-  - `display`: `block`, `inline`, `inline-block`, `none` <!-- CSS Display Module Level 3 -->
-  - `width`, `height`, `(min|max)-(width|height)` <!-- Cascading Style Sheets Level 2 -->
-  - `margin`, `padding`, `(margin|padding)-(top|right|bottom|left)`, `(margin|padding)-(block*|inline*)` <!-- CSS Box Model Module Level 3 -->
+  - `display`: `block`、`inline`、`inline-block`、`none` <!-- CSS Display Module Level 3 -->
+  - `width`、`height`、`(min|max)-(width|height)` <!-- Cascading Style Sheets Level 2 -->
+  - `margin`、`padding`、`(margin|padding)-(top|right|bottom|left)`、`(margin|padding)-(block*|inline*)` <!-- CSS Box Model Module Level 3 -->
 - ブロック要素の表示を制御する。
   - `box-sizing` <!-- CSS Box Sizing Module Level 3 -->
   - `visibility` <!-- CSS Display Module Level 3 -->
   - `overflow` <!-- CSS Overflow Module Level 3 -->
 - `position` の設定値ごとの挙動の違いを区別し、目的の配置のための CSS を組み立てる。 <!-- CSS Positioned Layout Module Level 3 -->
-  - `position` 設定値と in-flow / out-of-flow の対応: `static`, `relative`, `absolute`, `fixed`, `sticky`
-  - `position` と inset プロパティ (`top`/`right`/`bottom`/`left`, `inset`) の効果の関係
+  - `position` 設定値と in-flow / out-of-flow の対応: `static`、`relative`、`absolute`、`fixed`、`sticky`
+  - `position` と inset プロパティ (`top`/`right`/`bottom`/`left`、`inset`) の効果の関係
   - `position` と要素の重なり順の指定方法の関係: `z-index` <!-- Cascading Style Sheets Level 2 -->
 - インライン要素の表示を制御する。
   - `float` と `clear` <!-- Cascading Style Sheets Level 2 -->
@@ -281,9 +281,9 @@
 
 #### 詳細
 - 色指定・透過・グラデーションを設定する。
-  - `color`, `rgba()`, `hsl()`, `hsla()`, `opacity`、グラデーション
+  - `color`、`rgba()`、`hsl()`、`hsla()`、`opacity`、グラデーション
 - 背景と枠を指定する。
-  - `background-*`, `border-*`, `box-shadow`
+  - `background-*`、`border-*`、`box-shadow`
 
 ### 4.3. テキスト、リスト、テーブル (重要度: 2) / 旧 1.2.2
 
@@ -292,13 +292,13 @@
 
 #### 詳細
 - フォントに関するプロパティと効果の対応を理解している。
-  - `font-*`, `line-height`
+  - `font-*`、`line-height`
 - テキストの修飾を指定する。
-  - `text-*`, `underline`, `overline`, `line-through`, `letter-spacing`, `word-spacing`, `text-shadow`, `vertical-align`
+  - `text-*`、`underline`、`overline`、`line-through`、`letter-spacing`、`word-spacing`、`text-shadow`、`vertical-align`
 - テキストのはみ出しと折り返しを制御する。
-  - `word-break`, `word-wrap`, `overflow-wrap`, `white-space`, `hyphens`, `text-overflow`
+  - `word-break`、`word-wrap`、`overflow-wrap`、`white-space`、`hyphens`、`text-overflow`
 - リストとテーブルのスタイルを設定する。
-  - `list-style-*`, `border-collapse`, `border-spacing`, `content`
+  - `list-style-*`、`border-collapse`、`border-spacing`、`content`
 
 ### 4.4. 状態に応じたスタイル (重要度: 2)
 
@@ -319,12 +319,12 @@
   - `pointer-events` <!-- CSS Basic User Interface Module Level 4 -->
   - `user-select` <!-- CSS Basic User Interface Module Level 4 -->
 - フォーカスの可視化を指定する。
-  - `outline`, `outline-*` <!-- CSS Basic User Interface Module Level 3 -->
+  - `outline`、`outline-*` <!-- CSS Basic User Interface Module Level 3 -->
 - 擬似クラスで操作・状態に応じてスタイルを切り替える。
-  - `:hover`, `:focus`, `:active`, `:disabled` などによるスタイルの切り替え
+  - `:hover`、`:focus`、`:active`、`:disabled` などによるスタイルの切り替え
   - `:checked` などフォーム要素の状態に応じたスタイル指定
 - 擬似クラスによる状態変化を変形とトランジションを用いて滑らかに見せる。
-  - `transform` による基本的な 2D 変形 (`translate()`, `scale()`)
+  - `transform` による基本的な 2D 変形 (`translate()`、`scale()`)
   - `transition` およびその個別プロパティによる時間変化
 
 ## 5. フォームとユーザーインタラクション
@@ -344,19 +344,19 @@
 
 #### 詳細
 - フォーム要素やインタラクティブ要素を正しく使用する。
-  - `form`, `input`, `button`, `select`, `option`, `optgroup`, `textarea`, `label`, `fieldset`, `legend`
-  - ログインフォームの基本 (`type="password"`, `type="email"` 等)
+  - `form`、`input`、`button`、`select`、`option`、`optgroup`、`textarea`、`label`、`fieldset`、`legend`
+  - ログインフォームの基本 (`type="password"`、`type="email"` 等)
   - `label` と入力部品の関連付け (`for`/`id`、暗黙的ラベル)
 - フォーム要素の属性を理解し、適切に利用する。
-  - `type`, `name`, `value`, `placeholder`
-  - `disabled`, `readonly`, `checked`, `selected`, `multiple`, `size`, `autofocus`
+  - `type`、`name`、`value`、`placeholder`
+  - `disabled`、`readonly`、`checked`、`selected`、`multiple`、`size`、`autofocus`
 - `input` の `type` を用途に応じて使い分ける。
-  - テキスト系 (`text`, `search`, `email`, `tel`, `url`, `password`)
-  - 数値・日時系 (`number`, `range`, `date`, `time`, `datetime-local`, `month`, `week`)
-  - 選択・ファイル・その他 (`checkbox`, `radio`, `file`, `color`, `hidden`, `submit`, `reset`, `button`)
-  - type の違いが入力 UI (モバイルの入力キーボード等) と入力値に与える影響
+  - テキスト系 (`text`、`search`、`email`、`tel`、`url`、`password`)
+  - 数値・日時系 (`number`、`range`、`date`、`time`、`datetime-local`、`month`、`week`)
+  - 選択・ファイル・その他 (`checkbox`、`radio`、`file`、`color`、`hidden`、`submit`、`reset`、`button`)
+  - `type` の違いが入力 UI (モバイルの入力キーボード等) と入力値に与える影響
 - フォームで発生する基本的なイベントの種類を知っている。
-  - `submit`, `reset`, `change`, `input`, `focus`, `blur` (処理の実装はプログラミング試験の範囲)
+  - `submit`、`reset`、`change`、`input`、`focus`、`blur` (処理の実装はプログラミング試験の範囲)
 
 ### 5.2. フォーム送信と宣言的バリデーション (重要度: 3) / 旧 1.3.3
 
@@ -372,13 +372,13 @@
 
 #### 詳細
 - フォーム送信の宣言的な指定を理解し、送信先や方式の違いを比較できる。
-  - `method`, `action`, `enctype`
-  - `formaction`, `formenctype`, `formmethod`, `formnovalidate`, `formtarget`
+  - `method`、`action`、`enctype`
+  - `formaction`、`formenctype`、`formmethod`、`formnovalidate`、`formtarget`
 - 制約属性による宣言的バリデーションの効果を把握し、目的に合わせて設定する。サーバ側の検証との分担は、プログラミング Level 1 で扱う。
-  - `required`, `pattern`, `minlength`, `maxlength`, `min`, `max`, `step`
+  - `required`、`pattern`、`minlength`、`maxlength`、`min`、`max`、`step`
   - `novalidate` による検証の無効化
 - 検証状態に応じたスタイルを指定する。
-  - `:valid`, `:invalid`, `:user-invalid`, `:required`, `:optional`
+  - `:valid`、`:invalid`、`:user-invalid`、`:required`、`:optional`
 
 ### 5.3. 入力補助と宣言的 UI (重要度: 2)
 
@@ -396,14 +396,14 @@
 #### 詳細
 - 入力候補と自動補完を指定する。
   - `datalist` による入力候補の提示
-  - `autocomplete` の主なトークン (`name`, `email`, `tel`, `postal-code` 等)
+  - `autocomplete` の主なトークン (`name`、`email`、`tel`、`postal-code` 等)
 - 宣言的な開閉 UI を実装する。
-  - `details`, `summary` による折りたたみ表示と `open` 属性
+  - `details`、`summary` による折りたたみ表示と `open` 属性
   - 同名 `name` による排他制御
 - ポップオーバーを属性で宣言し、ボタンから開閉できる。 <!-- 仮追加: 実務で使うメニュー等の宣言的な表示。出典と対応状況は MDN で確認し脚注を付ける -->
-  - `popover`, `popovertarget`
+  - `popover`、`popovertarget`
 - ポップオーバーの閉じ方を指定できる。
-  - `popover="auto"`, `popover="manual"`
+  - `popover="auto"`、`popover="manual"`
 
 ## 6. 表示環境
 
@@ -415,13 +415,13 @@
 #### 詳細
 - ビューポートおよびこれを基準とする単位系を利用する。
   - `<meta name="viewport">` の役割
-  - ビューポートを基準とする基本の相対単位: `vw`, `vh`
-  - アドレスバー伸縮等を考慮した単位の使い分け: `svh`, `lvh`, `dvh`
-  - デバイス回転やアスペクト比を考慮したレイアウト: `vmin`, `vmax`
+  - ビューポートを基準とする基本の相対単位: `vw`、`vh`
+  - アドレスバー伸縮等を考慮した単位の使い分け: `svh`、`lvh`、`dvh`
+  - デバイス回転やアスペクト比を考慮したレイアウト: `vmin`、`vmax`
 - ブレークポイントの考え方を理解している。
   - ブレークポイント
 - 表示領域に応じたメディア配置指定を利用する。
-  - `object-fit`, `object-position`
+  - `object-fit`、`object-position`
 
 ### 6.2. メディアクエリ (重要度: 2) / 旧 1.4.2
 
@@ -440,14 +440,14 @@
 
 #### 詳細
 - 単一のフレックスコンテナについて、要件どおりに主軸・交差軸の配置を指定する。
-  - `display: flex`, `flex-direction`, `justify-content`, `align-items`, `align-content`, `align-self`
+  - `display: flex`、`flex-direction`、`justify-content`、`align-items`、`align-content`、`align-self`
 - 子要素の伸縮・順序を指定し画面サイズに対して適応的にレイアウトする。
-  - `flex-grow`, `flex-shrink`, `flex-basis`, `order`
+  - `flex-grow`、`flex-shrink`、`flex-basis`、`order`
 - CSS Grid の基本プロパティと典型的な活用シーンを対応付けられる。
-  - 有効化と明示的グリッド指定: `display: grid`, `grid-template-rows`, `grid-template-columns`
-  - 暗黙的グリッドと流し込みの指定: `grid-auto-flow`, `grid-auto-rows`, `grid-auto-columns`
-  - セルの配置と位置ぞろえ: `gap`, `justify-items`, `align-items`
-  - セル結合と重ね合わせ: `grid-row`, `grid-column`
+  - 有効化と明示的グリッド指定: `display: grid`、`grid-template-rows`、`grid-template-columns`
+  - 暗黙的グリッドと流し込みの指定: `grid-auto-flow`、`grid-auto-rows`、`grid-auto-columns`
+  - セルの配置と位置ぞろえ: `gap`、`justify-items`、`align-items`
+  - セル結合と重ね合わせ: `grid-row`、`grid-column`
 
 ## 7. メディア
 
@@ -460,14 +460,14 @@
 - 画像形式の特徴を理解し、用途に応じた使い分けを検討する。
   - JPEG、PNG、WebP、SVG 等
 - 画像・音声・動画などのメディア要素を用いてページにメディアを組み込む。
-  - `img`, `audio`, `video`, `source`, `track`
-  - `src`, `controls`, `autoplay`, `loop`, `muted`
+  - `img`、`audio`、`video`、`source`、`track`
+  - `src`、`controls`、`autoplay`、`loop`、`muted`
   - `alt` に記載すべき内容、空文字列を指定すべき条件
-  - 字幕の種類と言語の指定 (`track` 要素の `kind`, `srclang`)
+  - 字幕の種類と言語の指定 (`track` 要素の `kind`、`srclang`)
 - 組み込み方法や属性指定による配信効率化の手法とその有効範囲を理解している。
   - Data URI を使用した小さな画像の埋め込み (Base64 エンコード)
-  - `srcset`, `sizes` による解像度別画像の配信
-  - `preload`, `poster` による読み込み・表示の制御
+  - `srcset`、`sizes` による解像度別画像の配信
+  - `preload`、`poster` による読み込み・表示の制御
 
 ### 7.2. Web フォント (重要度: 2)
 
@@ -477,9 +477,9 @@
 #### 詳細
 - Web フォントの読み込みと表示制御を理解している。 <!-- CSS Fonts Module Level 4 -->
   - ローカルフォントとの動作上の違い
-  - `@font-face` 規則の基本構文 (`font-family`, `src`)
-  - Web フォント形式 (WOFF2, WOFF) とブラウザ対応
-  - `font-display` プロパティによる読み込み中の表示制御 (`swap`, `fallback`, `optional` など)
+  - `@font-face` 規則の基本構文 (`font-family`、`src`)
+  - Web フォント形式 (WOFF2、WOFF) とブラウザ対応
+  - `font-display` プロパティによる読み込み中の表示制御 (`swap`、`fallback`、`optional` など)
 
 ### 7.3. 外部コンテンツの埋め込みと保護 (重要度: 2)
 
@@ -514,7 +514,7 @@
 
 #### 詳細
 - セマンティック HTML による暗黙のセマンティクス (役割・構造) を理解している。
-  - 標準要素 (`<button>`, `<a>`, `<nav>`, `<main>`, 見出し等) が持つ暗黙の役割 (Role)
+  - 標準要素 (`<button>`、`<a>`、`<nav>`、`<main>`、見出し等) が持つ暗黙の役割 (Role)
   - 操作できる部品を `<div>` や `<span>` で作った場合と、ネイティブ要素 (`<button>` など) を使った場合の違い
 - キーボード操作性とフォーカスの挙動を理解している。
   - `Tab` キーによる移動と、`Enter` / `Space` キーによる標準的な実行動作
@@ -523,7 +523,7 @@
 - フォーカス順を制御する。
   - `tabindex`
 - ブラウザの標準動作と支援技術への情報伝達の役割分担を理解している。
-  - ブラウザによる画面描画・DOM イベント処理と、OS 支援技術向け情報伝達 (アクセシビリティツリー) の分離
+  - ブラウザによる画面描画や DOM イベント処理と、OS 支援技術向け情報伝達 (アクセシビリティツリー) の分離
   - 属性付与によるセマンティクス指定と、ブラウザ標準動作 (フォーカス・イベント発火) の関係
 
 ### 8.2. アクセシブルネームと静的 WAI-ARIA (重要度: 2)

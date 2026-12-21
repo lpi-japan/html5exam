@@ -17,7 +17,7 @@
 
 - **プログラムの基本構造** — JavaScript の文法・型・制御構文・関数を理解し、スクリプトの実行結果とその影響を予測できる。
 - **プログラムによるデータの加工と受け渡し** — 配列やオブジェクトの走査・変換・集約、データの共有と書き換え、JSON などの文字列化と復元を理解し、目的に応じて適切なメソッドやデータ構造を選択してデータを加工・受け渡しできる。
-- **動的 Web ページの構成要素** — HTML・CSS・JavaScript・通信の役割分担とクライアント・サーバの分担を理解し、スクリプトが組み込まれた HTML 文書の構成と実行の流れを読み取れる。
+- **動的 Web ページの構成要素** — HTML、CSS、JavaScript、通信の役割分担と、クライアント・サーバの分担を理解し、スクリプトが組み込まれた HTML 文書の構成と実行の流れを読み取れる。
 - **モジュールと配布** — ES Modules やパッケージ管理、バンドルと配布の流れを理解し、外部依存を含むソースセットのビルド・デプロイができる。
 - **操作への応答** — イベントの発生・伝播と DOM 操作の仕組みを理解し、ユーザー操作に応じた画面の変化を実装できる。
 - **入力と状態保持** — フォーム送信に関して、入力値の取得と動的検証、入力・送信イベントの操作、状態保存など、関係する一連の処理を実装・確認できる。
@@ -95,11 +95,11 @@
 - スクリプトの基本構文とコード表現の規則を読み取る。
   - 文と式の違い、構文規則 (コメント、セミコロン、改行)
 - 再代入の要否とスコープに応じて変数を宣言する。
-  - 変数宣言 (`const`, `let`) のスコープと再代入の制御
+  - 変数宣言 (`const`、`let`) のスコープと再代入の制御
   - レガシーな変数宣言 (`var`) がもたらす問題の識別と是正
 - 値の種類 (型) を区別し、型に応じて計算・変換する。
   - プリミティブ型 (数値、文字列、真偽値) と `typeof` による型判定
-  - 値がないことを表す値 (`null`, `undefined`)
+  - 値がないことを表す値 (`null`、`undefined`)
   - 算術演算の過程で生じる計算誤差と特殊値 (`NaN`)
   - 暗黙の型変換と明示的な型変換 (フォームの入力値が文字列で届く場合など)
 
@@ -107,7 +107,7 @@
 
 <details><summary>メモ</summary><div>
 
-- 繰り返しは、カウンタ変数と終了条件による制御 (`++i` 型) に留める。配列やオブジェクトの走査 (`for ... in`, `for ... of`) は 2.1 で扱い、本副題では配列やオブジェクトを前提としない。
+- 繰り返しは、カウンタ変数と終了条件による制御 (`++i` 型) に留める。配列やオブジェクトの走査 (`for ... in`、`for ... of`) は 2.1 で扱い、本副題では配列やオブジェクトを前提としない。
 - 関数は定義の構文までを扱う。コールバックと変数キャプチャ、特に `this` の判別についてはオブジェクトやメソッドが登場する 1.3 で扱う。
 
 </div></details>
@@ -118,14 +118,14 @@
 #### 詳細
 - 判定の規則を理解し、意図しない判定結果を見抜く。
   - 厳密等価 (`===`) と暗黙の型変換を伴う比較 (`==`)
-  - falsy な値 (`0`, `""`, `null`, `undefined` 等) が条件分岐に与える影響
-  - 論理演算子 (`||`, `&&`) の短絡評価による評価順序と結果の値
+  - falsy な値 (`0`、`""`、`null`、`undefined` 等) が条件分岐に与える影響
+  - 論理演算子 (`||`、`&&`) の短絡評価による評価順序と結果の値
 - 仕様の条件を、漏れや重複のない分岐として表現する。
-  - `if`, `else if`, `else`
+  - `if`、`else if`、`else`
   - `switch`
 - 繰り返しの回数と終了条件を読み取り、境界のずれや終わらないループを見つける。
-  - `for`, `while`, `do/while`
-  - `break`, `continue`
+  - `for`、`while`、`do/while`
+  - `break`、`continue`
 - 関数を定義し、処理を部品にまとめる。
   - 関数宣言、関数式、アロー関数 (`() => {}`) の構文
   - 引数と戻り値
@@ -147,13 +147,13 @@
   - Null 合流演算子 (`??`) と論理和 (`||`) の挙動差、特に `0` や空文字の扱い
   - オプショナルチェーン (`?.`) の過不足ない利用
 - オブジェクトにメソッドを持たせ、クラスで同種のオブジェクトを生成する。
-  - class 構文と constructor、インスタンス生成
+  - `class` 構文と `constructor`、インスタンス生成
   - メソッドの定義と、メソッド内でのプロパティ参照
 - 関数を値として受け渡し、コールバックとして使う。
   - 外側の変数のキャプチャ
   - コールバック内の `this` の決まり方、従来関数とアロー関数の比較
 - 例外処理によりエラーを制御する。
-  - `try`, `catch`, `throw`, `finally`
+  - `try`、`catch`、`throw`、`finally`
   - 例外が呼び出し元へ伝わる流れ
   - `Error` オブジェクトの継承関係と、`instanceof` による例外の種類の判別
 
@@ -169,16 +169,16 @@
   - 順序付きの並びに対する、添字 (インデックス) による要素の参照・更新、要素数 (`length`)
   - 順序や添字で扱う配列と、キーで扱うオブジェクトの使い分け
 - オブジェクトや配列の要素を順に走査する。
-  - `for ... in`, `for ... of`
+  - `for ... in`、`for ... of`
 - 配列を目的に応じて検索・集計・変換する。
-  - 反復処理メソッド: `map()`, `filter()`, `find()`, `reduce()`, `forEach()`
-  - 検索と存在確認: `indexOf()`, `includes()`, `some()`, `every()`
+  - 反復処理メソッド: `map()`、`filter()`、`find()`、`reduce()`、`forEach()`
+  - 検索と存在確認: `indexOf()`、`includes()`、`some()`、`every()`
 - オブジェクトや配列から値を取り出し、展開する。
   - スプレッド構文、残余引数 (`...`)
   - 分割代入
 - 元のデータを変更する操作と、新しい値を返す操作を区別して使い分ける。
-  - 元のデータを変更する: `push()`, `pop()`, `shift()`, `unshift()`, `splice()`, `sort()`, `reverse()`
-  - 新しい値を返す: `concat()`, `slice()`, `toSorted()`, `toReversed()`, `toSpliced()`, `with()`
+  - 元のデータを変更する: `push()`、`pop()`、`shift()`、`unshift()`、`splice()`、`sort()`、`reverse()`
+  - 新しい値を返す: `concat()`、`slice()`、`toSorted()`、`toReversed()`、`toSpliced()`、`with()`
 
 ### 2.2. 文字列の組み立てと加工 (重要度: 2) / 旧 2.1.2 (一部)
 
@@ -202,14 +202,14 @@
 
 #### 詳細
 - JSON とオブジェクトを相互変換 (シリアライズ・パース) する。
-  - `JSON.parse()`, `JSON.stringify()`
+  - `JSON.parse()`、`JSON.stringify()`
   - JSON フォーマットのルールと JavaScript オブジェクトリテラルとの違い
   - JSON で表現できない値のシリアライズ時の扱い
-  - 変換結果の制御: `toJSON()`, `replacer`, `reviver`
+  - 変換結果の制御: `toJSON()`、`replacer`、`reviver`
 - 日時を `Date` オブジェクトで扱い、文字列と相互変換する。`Date` 固有の仕様上の制約 (オブジェクトの可変性、日時の加減算など) は含まない。
   - `Date` の生成と、年月日などの取得
   - 日時の ISO 8601 形式の文字列表現と、タイムゾーンの有無による解釈の違い
-  - 通信や保存のための日時型と文字列型の変換: `toISOString()`, `Date.parse()`
+  - 通信や保存のための日時型と文字列型の変換: `toISOString()`、`Date.parse()`
   - `Date` オブジェクトのシリアライズ・パース
 
 ## 3. 動的 Web ページの構成要素
@@ -223,11 +223,11 @@
 ### 3.1. 構成技術とクライアント・サーバの役割分担 (重要度: 2)
 
 #### 概要
-- 動的 Web ページの機能が HTML・CSS・JavaScript および通信の組み合わせで実現されることを理解し、個々の仕様や実装すべき機能がどれに関わるものかを識別できる。
+- 動的 Web ページの機能が HTML、CSS、JavaScript および通信の組み合わせで実現されることを理解し、個々の仕様や実装すべき機能がどれに関わるものかを識別できる。
 
 #### 詳細
 - 機能の実現・変更に関わる技術の役割分担を識別できる。
-  - 構造 (HTML) ・見た目 (CSS) ・振る舞い (JavaScript) ・データのやりとり (通信)
+  - 構造 (HTML)、見た目 (CSS)、振る舞い (JavaScript)、データのやりとり (通信)
   - ある機能の変更や不具合が、どの層に属するかの切り分け
 - クライアントサイドで完結する機能と、サーバーサイドの処理を要する機能を区別できる。
   - データがブラウザの外に残る必要があるか、他の利用者や別の端末に影響が及ぶか
@@ -246,12 +246,12 @@
 - `script` 要素による JavaScript 組み込みについて、文書の読み込みの流れとの関係から、記述位置や属性の種類と挙動を理解し使い分ける。
   - インラインスクリプトと外部ファイルの読み込み
   - `head` 内と `body` 末尾に記述した場合の、実行される時点で参照できる要素
-  - 属性ごとの、実行される時点: `defer`, `async`
-  - 複数のスクリプトの実行順序: `defer`, `async`
+  - 属性ごとの、実行される時点: `defer`、`async`
+  - 複数のスクリプトの実行順序: `defer`、`async`
 - モジュール形式でスクリプトを取り込む。classic script との違いが及ぼす影響を読み取る。
   - `type="module"`
   - モジュールスコープとグローバルスコープ
-  - `import`, `export`
+  - `import`、`export`
 
 ## 4. 開発ツールチェーン
 
@@ -265,7 +265,7 @@
 - 開発ツールチェーンを動かすランタイムとしての JavaScript エンジンを認識している。
 - パッケージを取得し依存関係を記録する。
   - `npm install`
-  - `package.json`, `package-lock.json`
+  - `package.json`、`package-lock.json`
 - 開発中のスクリプトを実行する環境を立ち上げる。
   - `npm run`
   - 開発サーバ、ホットリロード
@@ -293,7 +293,7 @@
 - スクリプトのエラーやコンソール出力を読み取り、不具合の発生箇所を特定する。
   - 例外メッセージとスタックトレース (ファイル名、行番号、呼び出し経路) の読解
   - `console.log()` による変数値の確認
-  - `console.warn()`, `console.error()` による警告・エラーの出力
+  - `console.warn()`、`console.error()` による警告・エラーの出力
   - `console.table()` による配列やオブジェクトの構造化表示
 - スクリプトの実行を停止し、変数の状態や処理の流れを追跡する。
   - `debugger` ステートメントの埋め込みによるブレーク
@@ -302,7 +302,7 @@
   - 通信ログにおけるリクエスト情報 (URL、HTTP メソッド) の確認
   - HTTP ステータスコード (404 Not Found、500 Internal Server Error など) によるエラーの識別
 - コードの実行時間を計測する。
-  - `console.time()`, `console.timeEnd()` による処理区間の計測
+  - `console.time()`、`console.timeEnd()` による処理区間の計測
   - `Date.now()` によるミリ秒単位の時間計測
   - `performance.now()` (High Resolution Time) による高精度タイムスタンプの取得
 
@@ -316,17 +316,17 @@
 #### 詳細
 - DOM の基本構成を理解している。
   - ツリー構造
-  - `Document` インターフェース, `Element` インターフェース
+  - `Document` インターフェース、`Element` インターフェース
   - `document` オブジェクト
   - `Node` / `Element` / `HTMLElement` 系の継承関係と、プロパティやメソッドが定義されている場所
 - 要素を検索・取得する。
-  - `getElementById`, `getElementsByClassName`, `getElementsByName`, `getElementsByTagName`
-  - `querySelector`, `querySelectorAll`
+  - `getElementById`、`getElementsByClassName`、`getElementsByName`、`getElementsByTagName`
+  - `querySelector`、`querySelectorAll`
 - 要素を追加・削除する。
-  - `createElement`, `insertBefore`, `appendChild`
+  - `createElement`、`insertBefore`、`appendChild`
 - 要素の内容を取得・変更する。
   - `innerHTML`
-  - `createAttribute`, `hasAttribute`, `removeAttribute`
+  - `createAttribute`、`hasAttribute`、`removeAttribute`
 - カスタムデータ属性を活用できる。
   - `dataset` プロパティによる `data-*` 属性値の取得・設定
   <!-- マークアップ試験 2.2 と重複掲載 -->
@@ -345,7 +345,7 @@
 
 #### 詳細
 - イベントの登録・ハンドラ呼び出し・解除の基本的な流れを理解している。
-  - `addEventListener()`, `removeEventListener()`
+  - `addEventListener()`、`removeEventListener()`
   - イベントオブジェクト (`target` 等)
 - ある操作に対し、どの要素が対象となり、どのように伝播しうるかを読み取れる。
   - バブリング、イベント委譲
@@ -353,12 +353,12 @@
 - 既定動作の有無と、`preventDefault()` で止められるもの／止められないものを区別できる。
 - 入力や DOM の変化との前後関係を踏まえ、処理を載せるイベントを選べる。
 - 代表的な処理の契機と典型的な操作例の組み合わせを認知している。
-  - 読み込みの完了: `DOMContentLoaded`, `load`
-  - マウス・ポインタ操作: `click`, `dblclick`, `mousedown`, `mouseup`, `mousemove`, `mouseover`, `mouseout`, `pointerdown`, `pointerup`, `pointermove`
-  - キー入力の段階: `keydown`, `keyup`
-  - スクロール・ホイール: `scroll`, `wheel`
-  - タッチ操作: `touchstart`, `touchmove`, `touchend`
-  - ドラッグ＆ドロップ: `dragstart`, `drag`, `dragenter`, `dragover`, `dragleave`, `drop`, `dragend`
+  - 読み込みの完了: `DOMContentLoaded`、`load`
+  - マウス・ポインタ操作: `click`、`dblclick`、`mousedown`、`mouseup`、`mousemove`、`mouseover`、`mouseout`、`pointerdown`、`pointerup`、`pointermove`
+  - キー入力の段階: `keydown`、`keyup`
+  - スクロール・ホイール: `scroll`、`wheel`
+  - タッチ操作: `touchstart`、`touchmove`、`touchend`
+  - ドラッグ＆ドロップ: `dragstart`、`drag`、`dragenter`、`dragover`、`dragleave`、`drop`、`dragend`
 
 ### 5.3. 基本的なウィンドウ操作 (重要度: 2) / 旧 2.2.3 (一部)
 
@@ -374,12 +374,12 @@
 
 #### 詳細
 - ウィンドウの座標・大きさを確認する。
-  - `innerWidth`, `innerHeight`, `outerWidth`, `outerHeight`
-  - `screen`, `screenX`, `screenY`
+  - `innerWidth`、`innerHeight`、`outerWidth`、`outerHeight`
+  - `screen`、`screenX`、`screenY`
 - スクリプトからスクロール処理を実行する。
-  - `scroll` (`scrollTo`), `scrollBy`
+  - `scroll` (`scrollTo`)、`scrollBy`
 - メッセージダイアログを表示する。
-  - `alert()`, `confirm()`, `prompt()`
+  - `alert()`、`confirm()`、`prompt()`
 - URL を新しいウィンドウ／タブで開ける。
   - `open`
 
@@ -400,18 +400,18 @@
 #### 詳細
 - 入力値の形式を表す正規表現 (`RegExp`) の基本的なパターンを読み取り、`pattern` 属性や `test()` による検査に対応づけられる。
 - フォーム入力の値を取得する。
-  - `element.value`, `element.checked`, `element.selectedIndex`
+  - `element.value`、`element.checked`、`element.selectedIndex`
 - 入力の変化に応じて処理を登録する。
   - 入力中の変化: `input`
   - 値の確定: `change`
-  - フォーカスの移動: `focus`, `blur`
-  - 検証失敗・選択: `invalid`, `select`
+  - フォーカスの移動: `focus`、`blur`
+  - 検証失敗・選択: `invalid`、`select`
 - 制約検証 API と、検証結果の表示制御を利用する。
-  - `checkValidity()`, `reportValidity()`, `setCustomValidity()`
-  - バリデーション属性 (`required`, `pattern`, `minlength`, `maxlength` 等)
-  - バリデーション擬似クラス (`:valid`, `:invalid`)
+  - `checkValidity()`、`reportValidity()`、`setCustomValidity()`
+  - バリデーション属性 (`required`、`pattern`、`minlength`、`maxlength` 等)
+  - バリデーション擬似クラス (`:valid`、`:invalid`)
 - 層ごとの検証分担を理解している。 <!-- 要調整: フォームに限らず、サーバへ送るリクエスト全般に当てはまる内容。置き場所は暫定 -->
-  - HTML 制約属性・制約検証 API・サーバ側検証それぞれの役割
+  - HTML 制約属性、制約検証 API、サーバ側検証それぞれの役割
   - クライアント側検証だけでは安全性を担保できない理由 (信頼境界) <!-- 要調整: 結論が書かれている。結論を書かない形に直す案がある -->
 
 ### 6.2. フォーム送信の制御とデータ収集 (重要度: 2) / 旧 2.2.2 (一部)
@@ -430,7 +430,7 @@
   - `document.forms` コレクションによるフォーム要素へのアクセス
   - `form.submit()` と `form.reset()` メソッド
 - 送信・リセットを契機にした処理と、既定の送信動作の制御を行う。
-  - `submit`, `reset` イベント
+  - `submit`、`reset` イベント
   - `preventDefault()` による既定送信の抑止
 - `FormData` オブジェクトを直接利用してデータを操作する。
   - フォームからのデータ収集 (`new FormData(formElement)`)
@@ -441,18 +441,18 @@
 <details><summary>メモ</summary><div>
 
 - 機密情報を Web Storage に置かない判断は 8 章で扱う。
-- 保存先 (Cookie・Web Storage・IndexedDB・メモリ・サーバ) の比較・選択や状態一貫性の設計、トークン保存場所の露出差は Level 2 で扱う。
+- 保存先 (Cookie、Web Storage、IndexedDB、メモリ、サーバ) の比較・選択や状態一貫性の設計、トークン保存場所の露出差は Level 2 で扱う。
 
 </div></details>
 
 #### 概要
-- Web Storage (`localStorage`, `sessionStorage`) を用いて、入力データや UI 状態をブラウザ内に保持・取得・削除できる。
+- Web Storage (`localStorage`、`sessionStorage`) を用いて、入力データや UI 状態をブラウザ内に保持・取得・削除できる。
 
 #### 詳細
 - Web Storage によりオリジン単位でブラウザ内にデータを保持する。
   - `localStorage` と `sessionStorage` の生存期間 (永続 vs タブセッション) と共有範囲の違い
-  - `setItem()`, `getItem()`, `removeItem()` による値の保存・取得・削除
-  - 文字列型での保存と、オブジェクト・配列を扱うための JSON 変換 (`JSON.stringify()`, `JSON.parse()`)
+  - `setItem()`、`getItem()`、`removeItem()` による値の保存・取得・削除
+  - 文字列型での保存と、オブジェクト・配列を扱うための JSON 変換 (`JSON.stringify()`、`JSON.parse()`)
   - 入力途中の下書き保存や UI 状態の復元への適用
   - 開発者ツール等を用いた保存データの確認
 
@@ -472,8 +472,8 @@
 
 #### 詳細
 - タイマーによる時間指定実行を実装する。
-  - 指定時間後の実行と一定間隔での実行の使い分け: `setTimeout()`, `setInterval()`
-  - 実行の解除: `clearTimeout()`, `clearInterval()`
+  - 指定時間後の実行と一定間隔での実行の使い分け: `setTimeout()`、`setInterval()`
+  - 実行の解除: `clearTimeout()`、`clearInterval()`
 - タイマーのコールバックが実行される順序を読み取る。`Promise` との混在は含まない。
   - 待機時間 0 の `setTimeout()` と、後続の同期処理
   - 待機時間の異なる複数のタイマー同士
@@ -494,12 +494,12 @@
 
 #### 詳細
 - 非同期処理の結果を表すオブジェクトとして、`Promise` を理解している。
-  - 状態の変化: `resolve()`, `reject()`
+  - 状態の変化: `resolve()`、`reject()`
   - `new Promise()` による、コールバック式の処理の `Promise` 化
 - `Promise` を直接操作する記述と `async/await` の記述を対応づけて、非同期処理を書く。
-  - 完了後の処理: `then()`, `await`
+  - 完了後の処理: `then()`、`await`
   - 値の受け渡し: `then()` のコールバックの戻り値、`async` 関数の `return`
-  - 失敗の処理: `catch()`, `try`/`catch`
+  - 失敗の処理: `catch()`、`try`/`catch`
 - 繰り返しの中で非同期処理の完了を待つコードを読み書きできる。複数の非同期処理を並行して待つ方法は Level 2 で扱う。
   - ループ構文、配列メソッドのコールバック
 - 完了後に実行される処理 (`then()` のコールバック、`await` 以降) と、後続の同期処理の実行順序を読み取る。タイマーとの混在は含まない。
@@ -521,14 +521,14 @@
 
 #### 詳細
 - `fetch()` 関数のリクエストを設定する。
-  - メソッドの指定: GET, POST, PUT, DELETE
+  - メソッドの指定: GET、POST、PUT、DELETE
   - ヘッダーの設定
-  - リクエストボディの構築: JSON, FormData
+  - リクエストボディの構築: JSON、FormData
   - URL へのクエリの組み込みと、値のエンコード (`URLSearchParams` など)
 - `fetch()` 関数のレスポンスとエラーを処理する。
   - ネットワークエラーの捕捉と、開発者ツールの通信記録による確認
-  - HTTP ステータスの確認: `response.ok`, `response.status`
-  - レスポンスボディの取得: `.json()`, `.text()`, `.blob()`
+  - HTTP ステータスの確認: `response.ok`、`response.status`
+  - レスポンスボディの取得: `.json()`、`.text()`、`.blob()`
 - ブラウザの既定動作としてレスポンスがキャッシュされうることを理解し、取得結果がキャッシュ由来かを切り分ける。
   - サーバ側のキャッシュ指示 (`Cache-Control` 等) が挙動に関与することの概要
 
@@ -547,7 +547,7 @@
   - スキーム、ホスト、ポート番号による同一オリジンの判定
   - 別オリジンのリソースに対するスクリプトからの読み取り制限
 - 同一オリジン内で動作するスクリプトの到達範囲を理解している。
-  - DOM、Cookie、Web Storage (`localStorage`, `sessionStorage`) へのアクセス権
+  - DOM、Cookie、Web Storage (`localStorage`、`sessionStorage`) へのアクセス権
   - サードパーティ製スクリプトが同一オリジンとして実行される影響
 - スクリプトが混入する経路と、その後に及ぶ影響の連鎖を読み取る。
   - 外部入力値の DOM への挿入 (`innerHTML` など)
@@ -583,7 +583,7 @@
   - ログインリクエストとセッション識別子の発行
   - ブラウザによる Cookie の自動付与とセッション維持
 - セッション Cookie を保護する属性の用途と動作を理解している。
-  - `Secure`, `HttpOnly`, `SameSite` 属性
+  - `Secure`、`HttpOnly`、`SameSite` 属性
 - 機密情報の保存場所に応じたリスクの違いを理解している。
   - Web Storage と `HttpOnly` Cookie におけるスクリプトからの到達性の違い
 
@@ -596,5 +596,5 @@
 - 利用権限を要するブラウザ機能の代表例を認識している。
   - カメラ・マイク (`navigator.mediaDevices.getUserMedia()`)、位置情報 (Geolocation API)、通知 (Notifications API)
 - ブラウザの権限モデル (Permissions) の概要を理解し、ユーザーから許可を得る一連の処理を実装する。
-  - 利用者への許可プロンプトと状態 (`granted`, `denied`, `prompt`)
+  - 利用者への許可プロンプトと状態 (`granted`、`denied`、`prompt`)
   - 拒否 (`denied`) 状態におけるスクリプトからの再要求の制限
